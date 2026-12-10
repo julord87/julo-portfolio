@@ -522,7 +522,9 @@ button:active .button_top {
 }
 
 :root[data-theme="light"] .spotify-frame {
-  border-color: #3d3d3d;
+  border: 0.4em solid #3d3d3d;
+  border-radius: 1em;
+  line-height: 0;
 }
 
 /* ES: los textos son mas largos, la primera columna crece para no pisar los puntos */
