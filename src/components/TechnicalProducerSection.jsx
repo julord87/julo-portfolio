@@ -10,6 +10,7 @@ const TechnicalProducerSection = () => {
     <div className="max-w-6xl mx-auto mt-16">
         <WorkAreaTitleCard
             title={WorkAreaInfo.title}
+            heading={WorkAreaInfo.heading}
             description={WorkAreaInfo.description}
         />
 

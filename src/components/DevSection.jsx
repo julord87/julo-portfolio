@@ -9,6 +9,7 @@ const DevSection = () => {
     <div className="max-w-6xl mx-auto mt-28">
         <WorkAreaTitleCard 
             title={WorkAreaInfo.title}
+            heading={WorkAreaInfo.heading}
             description={WorkAreaInfo.description}
         />
 

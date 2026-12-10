@@ -8,6 +8,7 @@ const MusicProducerSection = () => {
     <div className="max-w-6xl mx-auto mt-16">
         <WorkAreaTitleCard
             title={WorkAreaInfo.title}
+            heading={WorkAreaInfo.heading}
             description={WorkAreaInfo.description}
         />
         <div className="spotify-card to-fade-in">

@@ -1,8 +1,11 @@
-import Slider from "react-slick";
+import SlickModule from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { quotesDb } from "../data/db";
 import QuoteCard from "./QuoteCard";
+
+// react-slick es CJS: en el build SSR (Node) el componente llega en .default
+const Slider = SlickModule.default ?? SlickModule;
 
 function QuotesSlider() {
   var settings = {

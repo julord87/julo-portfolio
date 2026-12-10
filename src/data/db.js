@@ -3,18 +3,21 @@ export const areaDb = [
         id: 1, 
         name: "developer",
         title: "${as dev}",
+        heading: "Web development",
         description: "Julián has been freelancing since 2020, establishing himself as a proficient and adaptable developer. With a keen interest in staying updated with the latest technologies, he has solid experience across a wide range of languages frameworks and tools, including JavaScript, HTML, CSS, TypeScript, React, Next.js, Node.js, Express, Redux Toolkit, Tailwind, Bootstrap, MongoDB, PostgreSQL, AWS, Git, Prisma and others. His dedication to continuous learning and exploration allows him to tackle diverse projects with creativity and efficiency.",
     },
     {
         id: 2,
         name: "music-producer",
         title: "> mu sical prod",
+        heading: "Music production",
         description: "Julian has amassed significant experience in crafting the artistic production of diverse musical albums. Beginning his musical journey at the young age of 16, he has been actively engaged in the industry, contributing to numerous and varied musical groups and productions. His proficiency in sound design is evident as he adeptly employs a range of tools to achieve a cohesive and immersive auditory experience, both for his personal projects and collaborations with other artists.",
     },
     {
         id: 3,
         name: "technical-producer",
         title: "/ as tech prod",
+        heading: "Technical event production",
         description: "Julian has spent 15+ years coordinating technical production for large-scale events. He spent 5 years at Argentina's Ministry of Culture, coordinating 80+ festivals and mass events nationwide — audiences up to 100,000, teams of up to 20 people — including the Buenos Aires Pride March, M.I.C.A., Argentina Florece, and festivals across the National Parks. He has also worked technical production on shows for The Rolling Stones and Paul McCartney. He is now Technical Project Director at Smartworks (Málaga), leading AV and construction documentation for Huawei's Q4 2026 product launch in Istanbul.",
     }
 ]

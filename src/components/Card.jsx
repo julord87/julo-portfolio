@@ -23,7 +23,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                     {title}
                     </a>
                 ) : (
-                    <h2 className="Subtitle-9999">{title}</h2>
+                    <h3 className="Subtitle-9999">{title}</h3>
                 )}
                 {subtitle && <p className="Subtitle-9998">{subtitle}</p>}
             </div>
@@ -35,7 +35,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                             src={img}
                             loading="lazy"
                             className="w-full aspect-[8/5] object-cover border-slate-500 shadow-lg border-2 rounded-xl transition duration-300 ease-in-out transform hover:scale-105 hover:cursor-pointer"
-                            alt={title}
+                            alt={`${title} ${subtitle ?? ''} - ${description}`.replace(/\s+\/\s*$/, '')}
                             onClick={handleClick}
                         />
                     </div>
@@ -47,7 +47,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                         src={img}
                         loading="lazy"
                         className="w-full aspect-[8/5] object-cover border-slate-500 shadow-lg border-2 rounded-xl transition duration-300 ease-in-out transform hover:scale-105 hover:cursor-pointer"
-                        alt={title}
+                        alt={`${title} ${subtitle ?? ''} - ${description}`.replace(/\s+\/\s*$/, '')}
                         onClick={handleClick}
                         />
                     </div>
