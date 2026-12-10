@@ -487,6 +487,21 @@ button:active .button_top {
   color: #3d3d3d;
 }
 
+:root[data-theme="light"] .spikes::after {
+  background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
+  filter: drop-shadow(0 4px 0 #3d3d3d) drop-shadow(3px 0 0 #3d3d3d) drop-shadow(-3px 0 0 #3d3d3d);
+}
+
+:root[data-theme="light"] .spikes-footer::after {
+  background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent calc(25% + 1px)), linear-gradient(225deg, var(--page-bg) 25%, transparent calc(25% + 1px));
+  filter: drop-shadow(0 6px 0 #3d3d3d);
+}
+
+:root[data-theme="light"] .footer {
+  border: 0.4em solid #3d3d3d;
+  border-top: none;
+}
+
 :root[data-theme="light"] .spotify-frame {
   border-color: #3d3d3d;
 }
