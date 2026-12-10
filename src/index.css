@@ -489,12 +489,31 @@ button:active .button_top {
 
 :root[data-theme="light"] .spikes::after {
   background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
-  filter: drop-shadow(0 4px 0 #3d3d3d) drop-shadow(3px 0 0 #3d3d3d) drop-shadow(-3px 0 0 #3d3d3d);
+  /* 0.4em * raiz de 2: mismo grosor que el borde de la tarjeta sobre las diagonales a 45 grados */
+  filter: drop-shadow(0 0.566em 0 #3d3d3d);
+}
+
+/* Prolonga los bordes laterales hasta la punta de los dientes de los extremos (35.5px = profundidad de la punta en la tesela de 42px) */
+:root[data-theme="light"] .spikes::before {
+  content: '';
+  position: absolute;
+  top: 98%;
+  left: -0.4em;
+  right: -0.4em;
+  height: calc(35.5px + 0.566em);
+  z-index: 10;
+  background: linear-gradient(to right, #3d3d3d 0.4em, transparent 0.4em, transparent calc(100% - 0.4em), #3d3d3d calc(100% - 0.4em));
+}
+
+:root[data-theme="light"] .spikes {
+  border-bottom-color: #ededed;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 :root[data-theme="light"] .spikes-footer::after {
   background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent calc(25% + 1px)), linear-gradient(225deg, var(--page-bg) 25%, transparent calc(25% + 1px));
-  filter: drop-shadow(0 6px 0 #3d3d3d);
+  filter: drop-shadow(0 0.566em 0 #3d3d3d);
 }
 
 :root[data-theme="light"] .footer {

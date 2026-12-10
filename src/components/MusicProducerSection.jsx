@@ -1,9 +1,11 @@
 import WorkAreaTitleCard from "./WorkAreaTitleCard"
 import { useData } from "../hooks/useLocale"
+import { useTheme } from "../hooks/useTheme"
 
 
 const MusicProducerSection = () => {
   const { areaDb, musicWorksDb } = useData()
+  const theme = useTheme()
   const WorkAreaInfo = areaDb[1]
 
   return (
@@ -19,7 +21,7 @@ const MusicProducerSection = () => {
                     <div key={track.id} className="spotify-frame col-span-1 rounded-xl border-2 border-white shadow-lg overflow-hidden">
                         <iframe
                             title={`Spotify ${track.type ?? 'track'} ${track.id}`}
-                            src={`https://open.spotify.com/embed/${track.type ?? 'track'}/${track.spotifyId}?utm_source=generator&theme=0`}
+                            src={`https://open.spotify.com/embed/${track.type ?? 'track'}/${track.spotifyId}?utm_source=generator${theme === 'light' ? '' : '&theme=0'}`}
                             width="100%"
                             height="352"
                             allowFullScreen=""
