@@ -1,17 +1,21 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useModal } from '../hooks/useModal';
+import { useT } from '../hooks/useLocale';
 
 export default function Modal() {
 
   const { state, dispatch } = useModal();
+  const t = useT();
+  const close = () => dispatch({ type: 'CLOSE_MODAL' });
 
   const data = state.data;
 
   return (
     <>
       <Transition appear show={state.modal} as={Fragment}>
-        <Dialog as="div" className="relative z-10" onClose={() => dispatch({ type: 'CLOSE_MODAL' })}>
+        <Dialog as="div" className="relative z-10" onClose={close}>
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -37,6 +41,9 @@ export default function Modal() {
               >
                 {state && state.data &&
                   <Dialog.Panel className="modal relative transform overflow-hidden rounded-lg px-4 pt-5 pb-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-6">
+                    <button type="button" className="icon-btn modal-close" onClick={close} aria-label={t.close} title={t.close}>
+                      <XMarkIcon className="h-6 w-6" />
+                    </button>
                     <Dialog.Title as="h3" className="text-gray-900 text-4xl font-extrabold my-5 text-center">
                       {data.title} <span className='modal-subtitle-color'>{data.subtitle}</span>  
                     </Dialog.Title>

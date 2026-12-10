@@ -2,18 +2,15 @@ import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline'
 import { useT } from '../hooks/useLocale'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitch from './LanguageSwitch'
+import { whatsappUrl } from '../data/contact'
 
 const Header = () => {
     const t = useT()
 
-    const handleEmailButtonClick = () => {
-        window.open(`https://wa.me/+5491131291059?text=${encodeURIComponent(t.whatsappText)}`, "_blank", "noopener,noreferrer")
-    };
-    
 
   return (
     <>
-        <section className="spikes rounded-t-2xl border border-gray-300 lg:p-3 max-w-6xl mx-auto p-2 mx2">
+        <section className="spikes rounded-t-2xl border border-gray-300 lg:p-3 max-w-6xl mx-auto p-2">
             <header>
                 <div className="header-controls">
                     <LanguageSwitch />
@@ -21,7 +18,7 @@ const Header = () => {
                 </div>
                 <div className="text-3xl lg:grid lg:grid-cols-4 lg:gap-x-8 lg:items-center lg:mt-3">
 
-                    <div className="col-span-1 w-auto py-8 pb-10 lg:mb-20 flex justify-end lg:justify-center sm: pr-6 xs:pr-0">
+                    <div className="col-span-1 w-auto py-8 pb-10 lg:mb-20 flex justify-end lg:justify-center pr-6 xs:pr-0">
                         <img src="/img/profile.webp" alt={t.profileAlt} width="160" height="160" className="rounded-full shadow-2xl h-28 w-28 lg:h-40 lg:w-40 xs:mx-6" />
                     </div>
 
@@ -35,10 +32,9 @@ const Header = () => {
                         </div>
                         <p>{t.projectInMind}</p>
                         <div className="py-3">
-                            <button className='mt-3' onClick={handleEmailButtonClick}>
-                            <span className="button_top"> {t.getInTouch}
-                            </span>
-                            </button>
+                            <a className="cta-btn mt-3" href={whatsappUrl(t.whatsappText)} target="_blank" rel="noopener noreferrer">
+                                <span className="button_top">{t.getInTouch}</span>
+                            </a>
                         </div>
                     </div>
                     

@@ -6,7 +6,7 @@ export const esOverrides = {
         1: {
             title: "${en dev}",
             heading: "Desarrollo web",
-            description: "Julián trabaja como desarrollador freelance desde 2020 y se ha consolidado como un perfil sólido y versátil. Atento a las tecnologías más actuales, tiene experiencia con una amplia variedad de lenguajes, frameworks y herramientas, entre ellos JavaScript, HTML, CSS, TypeScript, React, Next.js, Node.js, Express, Redux Toolkit, Tailwind, Bootstrap, MongoDB, PostgreSQL, AWS, Git y Prisma. Su formación continua le permite abordar proyectos diversos con creatividad y eficiencia.",
+            description: "Julián desarrolla sitios y aplicaciones web como freelance desde 2020, desde landing pages hasta eCommerce full-stack. Trabaja principalmente con JavaScript y TypeScript, React, Next.js, Node.js, Tailwind, PostgreSQL y MongoDB.",
         },
         2: {
             title: "> prod mu sical",

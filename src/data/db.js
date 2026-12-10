@@ -4,7 +4,7 @@ export const areaDb = [
         name: "developer",
         title: "${as dev}",
         heading: "Web development",
-        description: "Julián has been freelancing since 2020, establishing himself as a proficient and adaptable developer. With a keen interest in staying updated with the latest technologies, he has solid experience across a wide range of languages frameworks and tools, including JavaScript, HTML, CSS, TypeScript, React, Next.js, Node.js, Express, Redux Toolkit, Tailwind, Bootstrap, MongoDB, PostgreSQL, AWS, Git, Prisma and others. His dedication to continuous learning and exploration allows him to tackle diverse projects with creativity and efficiency.",
+        description: "Julián has been building websites and web apps as a freelancer since 2020, from landing pages to full-stack eCommerce. He works mainly with JavaScript and TypeScript, React, Next.js, Node.js, Tailwind, PostgreSQL and MongoDB.",
     },
     {
         id: 2,
@@ -204,7 +204,7 @@ export const techWorksDb = [
         description: "technical planning and production /",
         fullDescription: "The National Tango Day celebration at the CCK's esplanade in Buenos Aires is a grand tribute to Argentina's rich tango heritage. The technical production managed a complex setup to host a diverse audience, ensuring the enchanting essence of tango filled the air. With a dedicated team coordinating lighting, sound, and stage arrangements, the event captivated attendees and honored this cultural tradition. The technical production's meticulous planning and execution contributed to the event's memorable success.",
         tools: [],
-        videolink: "https://www.youtube.com/watch?v=SP5-f7JFOZ4"
+        videolink: "https://www.youtube.com/watch?v=PHyiltgP00c"
     }
 ]
 
