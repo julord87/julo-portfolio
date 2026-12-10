@@ -525,6 +525,7 @@ button:active .button_top {
   border: 0.4em solid #3d3d3d;
   border-radius: 1em;
   line-height: 0;
+  box-shadow: 0.3em 0.3em rgb(194, 255, 209);
 }
 
 /* ES: los textos son mas largos, la primera columna crece para no pisar los puntos */
