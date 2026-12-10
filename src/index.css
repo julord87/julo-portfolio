@@ -13,17 +13,30 @@
   :root { font-family: InterVariable, sans-serif; }
 }
 
+/* THEME */
+:root {
+  --page-bg: rgb(27, 27, 27);
+  --grid-strong: rgba(62, 62, 62, 0.5);
+  --grid-soft: rgba(62, 62, 62, 0.28);
+}
+
+:root[data-theme="light"] {
+  --page-bg: #f7f7f7;
+  --grid-strong: rgba(0, 0, 0, 0.09);
+  --grid-soft: rgba(0, 0, 0, 0.05);
+}
+
 /* BODY BG */
 body {
   width: 100vw; /* Establece el ancho del body al 100% del viewport width */
   margin: 0; /* Elimina el margen predeterminado del body */
   padding: 0; /* Elimina el padding predeterminado del body */
-  background-color: rgb(27, 27, 27);
+  background-color: var(--page-bg);
   background-image:
-    linear-gradient(rgba(62, 62, 62, 0.5) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(62, 62, 62, 0.5) 2px, transparent 2px),
-    linear-gradient(rgba(62, 62, 62, 0.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(62, 62, 62, 0.28) 1px, transparent 1px);
+    linear-gradient(var(--grid-strong) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-strong) 2px, transparent 2px),
+    linear-gradient(var(--grid-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-soft) 1px, transparent 1px);
   background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
   background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
 }
@@ -53,6 +66,52 @@ body {
   background-position: 0 0;
   margin-inline: 0px;
   
+}
+
+/* HEADER CONTROLS (idioma + tema) */
+.header-controls {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 14px;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.3rem;
+  color: #9ca3af;
+}
+
+.lang-switch a {
+  color: #6b7280;
+}
+
+.lang-switch a:hover {
+  text-decoration: underline;
+}
+
+.lang-switch a[aria-current] {
+  color: #111827;
+  font-weight: 800;
+}
+
+button.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: #3d3d3d;
+  font-size: inherit;
+}
+
+button.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
 }
 
 /* HEADER BUTTON */
@@ -289,7 +348,7 @@ button:active .button_top {
   display: block;
   height: 50px;
   background-size: 50px 100%;
-  background-image: linear-gradient(135deg, rgb(27, 27, 27) 25%, transparent 25%), linear-gradient(225deg, rgb(27, 27, 27) 25%, transparent 25%);
+  background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent 25%), linear-gradient(225deg, var(--page-bg) 25%, transparent 25%);
   background-position: 0 0;
 }
 
@@ -421,4 +480,57 @@ button:active .button_top {
 .to-fade-in.scroll-fade-in {
   opacity: 1;
   visibility: visible;
+}
+/* LIGHT THEME: ajustes fuera de las tarjetas */
+:root[data-theme="light"] .slick-prev:before,
+:root[data-theme="light"] .slick-next:before {
+  color: #3d3d3d;
+}
+
+:root[data-theme="light"] .spikes::after {
+  background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
+  /* 0.4em * raiz de 2: mismo grosor que el borde de la tarjeta sobre las diagonales a 45 grados */
+  filter: drop-shadow(0 0.566em 0 #3d3d3d);
+}
+
+/* Prolonga los bordes laterales hasta la punta de los dientes de los extremos (35.5px = profundidad de la punta en la tesela de 42px) */
+:root[data-theme="light"] .spikes::before {
+  content: '';
+  position: absolute;
+  top: 98%;
+  left: -0.4em;
+  right: -0.4em;
+  height: calc(35.5px + 0.566em);
+  z-index: 10;
+  background: linear-gradient(to right, #3d3d3d 0.4em, transparent 0.4em, transparent calc(100% - 0.4em), #3d3d3d calc(100% - 0.4em));
+}
+
+:root[data-theme="light"] .spikes {
+  border-bottom-color: #ededed;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+:root[data-theme="light"] .spikes-footer::after {
+  background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent calc(25% + 1px)), linear-gradient(225deg, var(--page-bg) 25%, transparent calc(25% + 1px));
+  filter: drop-shadow(0 0.566em 0 #3d3d3d);
+}
+
+:root[data-theme="light"] .footer {
+  border: 0.4em solid #3d3d3d;
+  border-top: none;
+}
+
+:root[data-theme="light"] .spotify-frame {
+  border: 0.4em solid #3d3d3d;
+  border-radius: 1em;
+  line-height: 0;
+  box-shadow: 0.3em 0.3em rgb(194, 255, 209);
+}
+
+/* ES: los textos son mas largos, la primera columna crece para no pisar los puntos */
+:lang(es) .first-div-style {
+  height: auto;
+  min-height: 180px;
+  padding-bottom: 48px;
 }

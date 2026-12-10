@@ -1,9 +1,11 @@
 import ToolIcon from "./ToolIcon"
 import { useModal } from "../hooks/useModal";
+import { useT } from "../hooks/useLocale";
 
 const Card = ({title, img, description, tools, videolink, link, repolink, subtitle, fullDescription}) => {
     
     const { dispatch } = useModal();
+    const t = useT();
 
     const handleClick = () => {
         dispatch({ type: 'OPEN_MODAL', payload: { title, img, description, videolink, fullDescription, subtitle, repolink, link } })
@@ -83,12 +85,12 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
 
                 {videolink &&
                     <div className="md:flex md:justify-center items-center w-full mb-4 grid grid-cols-3">
-                        <span className="cols-span-1 Description-9999 text-slate-400 lg:hidden italic text-base mr-7">{`<`} slide</span>
+                        <span className="cols-span-1 Description-9999 text-slate-400 lg:hidden italic text-base mr-7">{`<`} {t.slide}</span>
                         <a href={videolink} target="_blank" rel="noopener noreferrer" className="flex items-center col-span-1">
-                            <span className="Description-9999 text-slate-500">watch video :{' '}</span>
+                            <span className="Description-9999 text-slate-500">{t.watchVideo}{' '}</span>
                             <img src="/svg/youtube.svg" className="h-7 w-7 Description-9999 ml-2 hover:opacity-100 opacity-80" alt={`${title} video link`} />
                         </a>
-                        <span className="Description-9999 text-slate-400 lg:hidden italic text-base ml-7">slide {`>`}</span>
+                        <span className="Description-9999 text-slate-400 lg:hidden italic text-base ml-7">{t.slide} {`>`}</span>
                     </div>
                 }
                 

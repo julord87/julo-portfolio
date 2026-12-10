@@ -1,1 +1,6 @@
-{ "routes": [{ "src": "/[^.]+", "dest": "/", "status": 200 }] }
+{
+  "routes": [
+    { "src": "/es/?", "dest": "/es/index.html" },
+    { "src": "/[^.]+", "dest": "/", "status": 200 }
+  ]
+}
