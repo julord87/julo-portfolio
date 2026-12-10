@@ -1,10 +1,12 @@
 import Card from "./Card"
 import WorkAreaTitleCard from "./WorkAreaTitleCard"
-import { areaDb, devWorksDb } from "../data/db"
+import { useData } from "../hooks/useLocale"
 
-const WorkAreaInfo = areaDb[0]
 
 const DevSection = () => {
+  const { areaDb, devWorksDb } = useData()
+  const WorkAreaInfo = areaDb[0]
+
   return (
     <div className="max-w-6xl mx-auto mt-28">
         <WorkAreaTitleCard 

@@ -3,13 +3,17 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 import { ModalProvider } from './context/ModalContext.jsx'
+import { LocaleProvider } from './context/LocaleContext.jsx'
 
 const rootEl = document.getElementById('root')
+const locale = window.location.pathname.startsWith('/es') ? 'es' : 'en'
 const app = (
   <React.StrictMode>
-    <ModalProvider>
-      <App />
-    </ModalProvider>
+    <LocaleProvider locale={locale}>
+      <ModalProvider>
+        <App />
+      </ModalProvider>
+    </LocaleProvider>
   </React.StrictMode>
 )
 
