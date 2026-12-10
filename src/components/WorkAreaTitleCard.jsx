@@ -1,5 +1,5 @@
 
-const WorkAreaTitleCard = ({ title, description }) => {
+const WorkAreaTitleCard = ({ title, heading, description }) => {
     function divideStr(str) {
         let totalLength = str.length;
         let partLength = Math.floor(totalLength / 3); // Calcular la longitud aproximada de cada parte
@@ -37,7 +37,7 @@ const WorkAreaTitleCard = ({ title, description }) => {
         <div className="card mb-5 mx-2 to-fade-in">
             <div className="p-5 px-16 lg:grid lg:grid-cols-4 items-center gap-10">
                 <div className="Title-9999 col-span-1 text-6xl border-r-4 border-pink-100">
-                    <p>{title}</p>
+                    <h2>{title}{heading && <span className="sr-only"> - {heading}</span>}</h2>
                 </div>
                 <div className="md:col-span-3 md:grid md:grid-cols-3 md:space-x-12 xs:grid-cols-1">
                     {descriptionArr.map((part, index) => (
