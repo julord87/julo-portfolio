@@ -5,12 +5,9 @@
 
 /* FONT */
 :root {
-  font-family: Inter, sans-serif;
+  font-family: sans-serif;
   font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
   font-weight: 650; /* Aplica bold al texto */
-}
-@supports (font-variation-settings: normal) {
-  :root { font-family: InterVariable, sans-serif; }
 }
 
 /* THEME */
@@ -45,7 +42,6 @@ body {
 .spikes {
   position:relative;
   background: #ededed;
-  margin: 50;
   border-radius: 1em;
   border-color: #3d3d3d;
   border-style: solid;
@@ -115,7 +111,8 @@ button.icon-btn:hover {
 }
 
 /* HEADER BUTTON */
-button {
+button,
+a.cta-btn {
   --button_radius: 0.75em;
   --button_color: #e8e8e8;
   --button_outline_color: #000000;
@@ -124,6 +121,10 @@ button {
   border: none;
   border-radius: var(--button_radius);
   background: var(--button_outline_color);
+}
+
+a.cta-btn {
+  display: inline-block;
 }
 
 .button_top {
@@ -138,12 +139,32 @@ button {
   transition: transform 0.1s ease;
 }
 
-button:hover .button_top {
+button:hover .button_top,
+a.cta-btn:hover .button_top {
   transform: translateY(-0.33em);
 }
 
-button:active .button_top {
+button:active .button_top,
+a.cta-btn:active .button_top {
   transform: translateY(0);
+}
+
+/* Imagen de card clickeable: anula el estilo global de button */
+button.img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border-radius: 0.75rem;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* MODAL CLOSE */
+button.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 /* CARD */
@@ -186,7 +207,7 @@ button:active .button_top {
 }
 
 .quote-card p {
-  font-family: Inter, sans-serif;
+  font-family: sans-serif;
   font-weight: 100;
   font-size: 1.0em;
 }
@@ -237,7 +258,7 @@ button:active .button_top {
 
 .Description-9999 {
   margin-bottom: 0.3em;
-  font-family: Inter, sans-serif;
+  font-family: sans-serif;
   font-weight: 100;
   font-size: 0.9em;
   margin-top: -12px;
@@ -254,7 +275,7 @@ button:active .button_top {
 }
 
 .Description-Quote-Name {
-  font-family: Inter, sans-serif;
+  font-family: sans-serif;
   font-weight: 100;
   font-size: 0.7em;
   margin-top: -12px;
