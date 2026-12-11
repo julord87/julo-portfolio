@@ -17,12 +17,18 @@ export function initScrollFadeIn() {
         targets.get(target).push(el);
     });
 
+    // Lo que entra en pantalla en la misma tanda aparece en cascada
+    const STAGGER_MS = 90;
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            targets.get(entry.target)?.forEach(reveal);
-            observer.unobserve(entry.target);
-        });
+        entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry, i) => {
+                targets.get(entry.target)?.forEach((el) => {
+                    el.style.setProperty('--reveal-delay', `${i * STAGGER_MS}ms`);
+                    reveal(el);
+                });
+                observer.unobserve(entry.target);
+            });
     });
 
     targets.forEach((_, target) => observer.observe(target));

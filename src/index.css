@@ -470,38 +470,58 @@ button.modal-close {
   font-size: small;
 }
 
-/* SCROLL FADE IN ANIMATION*/
-.scroll-fade-in {
-  animation: scrollFadeIn ease 3s;
-  -webkit-animation: scrollFadeIn ease 3s;
-  -moz-animation: scrollFadeIn ease 3s;
-  -o-animation: scrollFadeIn ease 3s;
-  -ms-animation: scrollFadeIn ease 3s;
-}
-
-@keyframes scrollFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Estilo para ocultar los elementos inicialmente */
+/* SCROLL REVEAL
+   Las cards suben unos px mientras aparecen; en una misma tanda entran en cascada
+   (--reveal-delay lo pone handle-scroll-fn.js) y su sombra de color se despliega
+   como un papel que se apoya. Los keyframes solo definen "from": terminan en el
+   estilo propio de cada card. */
 .to-fade-in {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease; /* Agrega una transición suave */
 }
 
-/* Estilo para mostrar los elementos cuando se aplica la clase scroll-fade-in */
 .to-fade-in.scroll-fade-in {
   opacity: 1;
   visibility: visible;
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
 }
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.card.scroll-fade-in,
+.card-2.scroll-fade-in {
+  animation:
+    revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both,
+    shadowDrop 0.45s ease-out calc(var(--reveal-delay, 0ms) + 0.3s) both;
+}
+
+.scroll-fade-in .quote-card,
+:root[data-theme="light"] .scroll-fade-in .spotify-frame {
+  animation: shadowDrop 0.45s ease-out calc(var(--reveal-delay, 0ms) + 0.3s) both;
+}
+
+@keyframes shadowDrop {
+  from {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Sin animaciones para quien las desactiva en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .to-fade-in.scroll-fade-in,
+  .card.scroll-fade-in,
+  .card-2.scroll-fade-in,
+  .scroll-fade-in .quote-card,
+  :root[data-theme="light"] .scroll-fade-in .spotify-frame {
+    animation: none;
+  }
+}
+
 /* LIGHT THEME: ajustes fuera de las tarjetas */
 :root[data-theme="light"] .slick-prev:before,
 :root[data-theme="light"] .slick-next:before {
