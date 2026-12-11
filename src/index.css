@@ -509,6 +509,8 @@ button.modal-close {
 }
 
 :root[data-theme="light"] .spikes::after {
+  /* round: ajusta el ancho de los dientes para que el serrucho termine en punta en ambos bordes */
+  background-repeat: round;
   background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
   /* 0.4em * raiz de 2: mismo grosor que el borde de la tarjeta sobre las diagonales a 45 grados */
   filter: drop-shadow(0 0.566em 0 #3d3d3d);
@@ -533,6 +535,7 @@ button.modal-close {
 }
 
 :root[data-theme="light"] .spikes-footer::after {
+  background-repeat: round;
   background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent calc(25% + 1px)), linear-gradient(225deg, var(--page-bg) 25%, transparent calc(25% + 1px));
   filter: drop-shadow(0 0.566em 0 #3d3d3d);
 }
