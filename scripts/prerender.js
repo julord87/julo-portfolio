@@ -28,6 +28,9 @@ const esHead = [
   ['<meta property="og:locale:alternate" content="es_ES" />', '<meta property="og:locale:alternate" content="en_US" />'],
   [/<meta name="twitter:title" content="[^"]*"/, '<meta name="twitter:title" content="Julian Martinez Gomez | Director técnico de eventos"'],
   [/<meta name="twitter:description" content="[^"]*"/, '<meta name="twitter:description" content="Más de 15 años dirigiendo AV, rigging y escenarios para conciertos, festivales y eventos corporativos."'],
+  // Datos estructurados (JSON-LD) de la persona
+  ['"jobTitle": "Technical Event Director",', '"jobTitle": "Director técnico de eventos",'],
+  [/"description": "Technical event director[^"]*"/, '"description": "Director técnico de eventos con más de 15 años en AV, rigging y escenarios para conciertos, festivales y eventos corporativos (MICE)."'],
 ]
 
 const applyHead = (html, replacements) => replacements.reduce((acc, [from, to]) => {
