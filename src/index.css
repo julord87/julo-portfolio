@@ -569,6 +569,8 @@ button.modal-close {
 }
 
 :root[data-theme="light"] .spotify-frame {
+  /* El reproductor tiene esquinas de 12px, mas redondeadas que el interior del borde: el fondo del color del borde rellena ese hueco */
+  background: #3d3d3d;
   border: 0.4em solid #3d3d3d;
   border-radius: 1em;
   line-height: 0;

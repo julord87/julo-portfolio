@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/svg/favicon.ico">
@@ -11,10 +11,10 @@
     <link rel="alternate" hreflang="en" href="https://julianmzg.com.ar/" />
     <link rel="alternate" hreflang="es" href="https://julianmzg.com.ar/es" />
     <link rel="alternate" hreflang="x-default" href="https://julianmzg.com.ar/" />
-    <meta name="theme-color" content="#111827" />
+    <meta name="theme-color" content="#f7f7f7" />
     <script>
-      // Aplica el tema guardado antes de pintar, para evitar parpadeo
-      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch (e) {}
+      // Tema claro por defecto; si el visitante eligio el oscuro, se aplica antes de pintar para evitar parpadeo
+      try { if (localStorage.getItem('theme') === 'dark') delete document.documentElement.dataset.theme } catch (e) {}
     </script>
 
     <meta property="og:type" content="profile" />

@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 import { useT } from "../hooks/useLocale";
 
-// El tema inicial lo aplica el script inline de index.html para evitar parpadeo
+// Claro por defecto (data-theme="light" en index.html); el script inline aplica el oscuro si estaba guardado
 const ThemeToggle = () => {
     const t = useT();
-    const [theme, setTheme] = useState('dark');
+    const [theme, setTheme] = useState('light');
 
     useEffect(() => {
         setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');

@@ -16,7 +16,7 @@ const SITE = 'https://julianmzg.com.ar'
 
 // Metadatos en espanol; cada par [buscar, reemplazar] debe existir en el template
 const esHead = [
-  ['<html lang="en">', '<html lang="es">'],
+  ['<html lang="en" data-theme="light">', '<html lang="es" data-theme="light">'],
   [/<title>[^<]*<\/title>/, '<title>Julian Martinez Gomez | Director técnico de eventos (AV, rigging, MICE)</title>'],
   [/<meta name="description" content="[^"]*"/, '<meta name="description" content="Director técnico de eventos con más de 15 años en AV, rigging y escenarios para conciertos, festivales y eventos MICE: The Rolling Stones, Paul McCartney, Huawei."'],
   [`<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}/es" />`],

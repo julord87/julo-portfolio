@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 
 const read = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
-// Sigue data-theme de <html>; arranca en 'dark' para coincidir con el HTML prerenderizado
+// Sigue data-theme de <html>; arranca en 'light' (tema por defecto) para coincidir con el HTML prerenderizado
 export const useTheme = () => {
-    const [theme, setTheme] = useState('dark');
+    const [theme, setTheme] = useState('light');
 
     useEffect(() => {
         setTheme(read());
