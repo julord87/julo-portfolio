@@ -110,7 +110,7 @@ export const techWorksDb = [
     {
         id: 101,
         name: "huawei-q4-launch",
-        title: "Huawei Germany Q4 Product Launch",
+        title: "Huawei Product",
         subtitle: "/ istanbul, dec 2026",
         img: '/img/huawei-q4-launch.webp',
         description: "AV & construction technical direction /",
