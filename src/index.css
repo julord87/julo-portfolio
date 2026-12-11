@@ -510,8 +510,10 @@ button.modal-close {
 
 :root[data-theme="light"] .spikes::after {
   /* round: ajusta el ancho de los dientes para que el serrucho termine en punta en ambos bordes */
+  /* Los dientes se repiten corridos 1px para tapar las lineas finas entre teselas que deja round */
   background-repeat: round;
-  background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
+  background-image: linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(135deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(225deg, #ededed 25%, transparent calc(25% + 1px));
+  background-position: 0 0, 0 0, 1px 0, 1px 0;
   /* 0.4em * raiz de 2: mismo grosor que el borde de la tarjeta sobre las diagonales a 45 grados */
   filter: drop-shadow(0 0.566em 0 #3d3d3d);
 }
@@ -535,9 +537,30 @@ button.modal-close {
 }
 
 :root[data-theme="light"] .spikes-footer::after {
-  background-repeat: round;
-  background-image: linear-gradient(135deg, var(--page-bg) 25%, transparent calc(25% + 1px)), linear-gradient(225deg, var(--page-bg) 25%, transparent calc(25% + 1px));
-  filter: drop-shadow(0 0.566em 0 #3d3d3d);
+  /* Dientes de papel hacia arriba, apoyados sobre el footer, con el borde por encima (igual que el header) */
+  /* Se extiende 0.6em sobre el footer con una franja de papel: sin ella la sombra (los dientes subidos 0.566em) deja un hueco bajo cada valle */
+  top: auto;
+  bottom: -0.6em;
+  left: 0.4em;
+  right: 0.4em;
+  height: calc(50px + 0.6em);
+  background-image: linear-gradient(45deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(315deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(45deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(315deg, #ededed 25%, transparent calc(25% + 1px)), linear-gradient(#ededed, #ededed);
+  background-size: 50px 50px, 50px 50px, 50px 50px, 50px 50px, 100% 0.6em;
+  background-position: 0 0, 0 0, 1px 0, 1px 0, left bottom;
+  background-repeat: round no-repeat, round no-repeat, round no-repeat, round no-repeat, no-repeat;
+  filter: drop-shadow(0 -0.566em 0 #3d3d3d);
+}
+
+/* Prolonga los bordes laterales del footer hasta la punta de los dientes de los extremos (25px = alto de la punta) */
+:root[data-theme="light"] .spikes-footer::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(25px + 0.566em);
+  z-index: 10;
+  background: linear-gradient(to right, #3d3d3d 0.4em, transparent 0.4em, transparent calc(100% - 0.4em), #3d3d3d calc(100% - 0.4em));
 }
 
 :root[data-theme="light"] .footer {
