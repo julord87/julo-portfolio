@@ -187,7 +187,7 @@ export const techWorksDb = [
     {
         id: 5,
         name: "cultura-en-PN",
-        title: "Fest. parq. nacionales",
+        title: "Fest. parq. nac.",
         subtitle: "/ arg 22",
         img: '/img/cultura-en-PN.webp',
         description: "technical planning and production /",
