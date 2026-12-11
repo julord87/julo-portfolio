@@ -64,13 +64,10 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                 </div>
 
                 {videolink &&
-                    <div className="md:flex md:justify-center items-center w-full mb-4 grid grid-cols-3">
-                        <span className="Description-9999 text-slate-400 lg:hidden italic text-base mr-7">{`<`} {t.slide}</span>
-                        <a href={videolink} target="_blank" rel="noopener noreferrer" className="flex items-center col-span-1">
-                            <span className="Description-9999 text-slate-500">{t.watchVideo}{' '}</span>
-                            <img src="/svg/youtube.svg" className="h-7 w-7 Description-9999 ml-2 hover:opacity-100 opacity-80" alt={`${title} video link`} />
+                    <div className="flex justify-center w-full mb-4">
+                        <a href={videolink} target="_blank" rel="noopener noreferrer" aria-label={`${t.watchVideo}: ${title}`} className="p-1">
+                            <img src="/svg/youtube.svg" className="h-9 w-9 hover:opacity-100 opacity-80 transition-opacity" alt="" />
                         </a>
-                        <span className="Description-9999 text-slate-400 lg:hidden italic text-base ml-7">{t.slide} {`>`}</span>
                     </div>
                 }
                 

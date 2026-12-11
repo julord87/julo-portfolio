@@ -10,12 +10,16 @@ const Slider = SlickModule.default ?? SlickModule;
 function QuotesSlider() {
   const { quotesDb } = useData();
   var settings = {
-    dots: false,
+    dots: true,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
     initialSlide: 0,
+    // Movil: sin flechas (quedan fuera de pantalla), se asoman las reseñas vecinas para invitar a deslizar
+    responsive: [
+      { breakpoint: 768, settings: { arrows: false, centerMode: true, centerPadding: '28px' } },
+    ],
   };
   return (
     <div className="slider-container max-w-6xl mx-auto">

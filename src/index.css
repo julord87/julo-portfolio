@@ -603,3 +603,45 @@ button.modal-close {
   min-height: 180px;
   padding-bottom: 48px;
 }
+
+/* SLIDER DE RESEÑAS: puntos de paginacion propios (anulan el estilo global de button y la fuente de slick) */
+.slider-container .slick-dots {
+  position: static;
+  display: flex !important;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.slider-container .slick-dots li {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+.slider-container .slick-dots li button {
+  width: 0.6rem;
+  height: 0.6rem;
+  padding: 0;
+  border-radius: 9999px;
+  background: #3d3d3d;
+  opacity: 0.3;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+.slider-container .slick-dots li button:before {
+  content: none;
+}
+.slider-container .slick-dots li.slick-active button {
+  width: 1.6rem;
+  opacity: 0.85;
+}
+:root:not([data-theme="light"]) .slider-container .slick-dots li button {
+  background: #e8e8e8;
+}
+/* Movil: las reseñas laterales se ven atenuadas */
+@media (max-width: 767px) {
+  .slider-container .slick-slide {
+    transition: opacity 0.3s ease;
+  }
+  .slider-container .slick-slide:not(.slick-center) {
+    opacity: 0.45;
+  }
+}
