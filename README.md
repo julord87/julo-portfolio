@@ -16,6 +16,7 @@ npm run dev      # local server with hot reload
 npm run lint     # ESLint
 npm run build    # client build + SSR build + prerender into dist/
 npm run preview  # serve dist/ locally
+npm test         # Playwright smoke tests against dist/ (run build first)
 ```
 
 ## Where things live

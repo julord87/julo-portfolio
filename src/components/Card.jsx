@@ -50,15 +50,13 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                     <p className="Description-9999 ml-4 pb-4 px-6 text-slate-600">{description}</p>
                 </div>
 
+                {(tools?.length > 0 || repolink) &&
                 <div className="grid grid-cols-3">
-                    <div className="col-span-2">
+                    <ul className="col-span-2">
                         {tools.map((tool) => (
-                            <ToolIcon 
-                                name={tool} 
-                                key={tool} 
-                            />
+                            <ToolIcon name={tool} key={tool} />
                         ))}
-                    </div>
+                    </ul>
 
                     {repolink &&
                         <div className="flex items-end justify-center h-full">
@@ -71,7 +69,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                         </div>
                     }
                 </div>
-
+                }
                 {videolink &&
                     <div className="flex justify-center w-full mb-4">
                         <a href={videolink} target="_blank" rel="noopener noreferrer" aria-label={`${t.watchVideo}: ${title}`} className="p-1">
