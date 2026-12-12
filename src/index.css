@@ -212,24 +212,6 @@ button.modal-close {
   font-size: 1.0em;
 }
 
-.svg-icon {
-  margin-top: 0.3em;
-  margin-left: 0.5em;
-  width: 2em;
-  height: 2.5em;
-}
-
-.svg-icon path,
-.svg-icon polygon,
-.svg-icon rect {
-  fill: grey;
-}
-
-.svg-icon circle {
-  stroke: #000;
-  stroke-width: 1;
-}
-
 .Title-9999 {
   margin-bottom: 0.3em;
   font-family: Arial, sans-serif;
@@ -291,15 +273,6 @@ button.modal-close {
   margin-top: -2.4em;
 }
 
-.YouGet-9999 {
-  font-family: Arial, sans-serif;
-  font-weight: 900;
-  position: relative;
-  margin-left: 4em;
-  margin-top: -2.4em;
-  font-size: 1.1em;
-}
-
 .svg-icon2 {
   margin-top: 1em;
   margin-left: 0.5em;
@@ -307,15 +280,8 @@ button.modal-close {
   height: 2em;
 }
 
-.svg-icon2 path,
-.svg-icon2 polygon,
-.svg-icon2 rect {
+.svg-icon2 path {
   fill: grey;
-}
-
-.svg-icon2 circle {
-  stroke: #000;
-  stroke-width: 1;
 }
 
 /* WORK AREA FIRST COL DESCRIPTION */
@@ -510,14 +476,13 @@ html:has(.modal-dialog[open]) {
    (--reveal-delay lo pone handle-scroll-fn.js) y su sombra de color se despliega
    como un papel que se apoya. Los keyframes solo definen "from": terminan en el
    estilo propio de cada card. */
+/* Solo opacidad (no visibility): el contenido sigue accesible para lectores de pantalla y teclado */
 .to-fade-in {
   opacity: 0;
-  visibility: hidden;
 }
 
 .to-fade-in.scroll-fade-in {
   opacity: 1;
-  visibility: visible;
   animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
 }
 

@@ -1,7 +1,23 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useData, useT } from "../hooks/useLocale";
 import QuoteCard from "./QuoteCard";
+
+const slideOffset = (track, slide) => slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+
+// La reseña activa es la mas cercana al centro del carril
+const nearestIndex = (track) => {
+  let nearest = 0;
+  let best = Infinity;
+  [...track.children].forEach((slide, i) => {
+    const distance = Math.abs(slideOffset(track, slide) - track.scrollLeft);
+    if (distance < best) {
+      best = distance;
+      nearest = i;
+    }
+  });
+  return nearest;
+};
 
 // Carrusel con scroll-snap nativo: swipe en movil, flechas en desktop ancho y puntos siempre
 function QuotesSlider() {
@@ -12,8 +28,6 @@ function QuotesSlider() {
   // Destino de un scroll lanzado por flecha o punto: mientras viaja no se pisa el indice activo
   const targetRef = useRef(null);
   const total = quotesDb.length;
-
-  const slideOffset = (track, slide) => slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
 
   const goTo = (index) => {
     const track = trackRef.current;
@@ -26,18 +40,13 @@ function QuotesSlider() {
   // Si el usuario toma el control a mitad de camino, manda su scroll
   const releaseTarget = () => { targetRef.current = null; };
 
-  // La reseña activa es la mas cercana al centro del carril
+  // Si el usuario deslizo antes de que hidrate React, sincronizar al montar
+  useEffect(() => {
+    setActive(nearestIndex(trackRef.current));
+  }, []);
+
   const handleScroll = () => {
-    const track = trackRef.current;
-    let nearest = 0;
-    let best = Infinity;
-    [...track.children].forEach((slide, i) => {
-      const distance = Math.abs(slideOffset(track, slide) - track.scrollLeft);
-      if (distance < best) {
-        best = distance;
-        nearest = i;
-      }
-    });
+    const nearest = nearestIndex(trackRef.current);
     if (targetRef.current !== null) {
       if (nearest === targetRef.current) targetRef.current = null;
       return;
