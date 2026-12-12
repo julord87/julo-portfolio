@@ -1,5 +1,5 @@
 // Datos de contacto compartidos por Header y Footer
-export const WHATSAPP_NUMBER = '5491131291059'
+export const WHATSAPP_NUMBER = '34640193285'
 
 export const whatsappUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 

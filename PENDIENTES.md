@@ -43,6 +43,7 @@ Refresca la vista previa que muestra LinkedIn cuando se comparte el link. Linked
 1. Actualiza los dos CV con:
    - Smartworks
    - Huawei, con numeros cuando termine el evento
+   - Telefono +34 640 193 285 (los PDF actuales tienen el numero argentino viejo)
    - El titulo "Technical Event Director" / "Director tecnico de eventos", para que coincida con el sitio
 2. Exportalos a PDF y pasamelos.
 3. Yo hago lo siguiente:
