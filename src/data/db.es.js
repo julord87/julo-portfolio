@@ -48,17 +48,15 @@ export const esOverrides = {
     },
     techWorksDb: {
         101: {
-            subtitle: "/ estambul, dic 2026",
+            subtitle: "/ estambul, turquía · dic 2026",
             description: "dirección técnica de AV y construcción /",
             fullDescription: "Technical Project Director del lanzamiento de producto Q4 2026 de Huawei en Estambul, a cargo de la documentación de AV y construcción del evento.",
         },
         102: {
-            subtitle: "/ la plata, feb 2016",
             description: "producción técnica /",
             fullDescription: "Producción técnica de los tres shows de The Rolling Stones en el Estadio Único de La Plata (7, 10 y 13 de febrero de 2016), parte del América Latina Olé Tour.",
         },
         103: {
-            subtitle: "/ montevideo, oct 2024",
             description: "producción técnica /",
             fullDescription: "Producción técnica del show de Paul McCartney en Montevideo el 1 de octubre de 2024, la fecha que abrió la etapa sudamericana de su Got Back Tour.",
         },
