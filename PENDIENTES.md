@@ -38,7 +38,16 @@ Refresca la vista previa que muestra LinkedIn cuando se comparte el link. Linked
 5. En tu perfil de LinkedIn, en Informacion de contacto > Sitio web, pone `https://julianmzg.com.ar`. Si tenes la seccion "Destacados", agrega el link ahi.
 6. Hace lo mismo cada vez que cambies la imagen o los textos de la vista previa.
 
-## 4. Curriculum vitae (EN y ES)
+## 4. Activar Vercel Web Analytics
+
+Gratis y sin cookies: muestra visitas, paginas, paises y dispositivos. El sitio ya trae el script (PR #10).
+
+1. Entra a https://vercel.com, abri el proyecto `julo-portfolio`.
+2. Pestana **Analytics** > **Enable** (plan Hobby, gratis).
+3. Mientras no este activado, el navegador muestra un 404 de `/_vercel/insights/script.js` en la consola; no afecta a los visitantes.
+4. Con el siguiente deploy empiezan a aparecer datos en esa pestana.
+
+## 5. Curriculum vitae (EN y ES)
 
 1. Actualiza los dos CV con:
    - Smartworks

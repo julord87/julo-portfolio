@@ -1,6 +1,6 @@
 // Muestra con animacion los elementos .to-fade-in cuando entran en pantalla.
 // Dentro de un carrusel se observa el carrusel entero: los slides fuera de vista
-// (y los clones de slick) nunca intersectan y quedarian ocultos.
+// nunca intersectan y quedarian ocultos.
 export function initScrollFadeIn() {
     const elements = [...document.querySelectorAll('.to-fade-in')];
     const reveal = (el) => el.classList.add('scroll-fade-in');
@@ -12,7 +12,7 @@ export function initScrollFadeIn() {
 
     const targets = new Map();
     elements.forEach((el) => {
-        const target = el.closest('.slick-slider') ?? el;
+        const target = el.closest('.quotes-carousel') ?? el;
         if (!targets.has(target)) targets.set(target, []);
         targets.get(target).push(el);
     });
