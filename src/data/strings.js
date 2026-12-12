@@ -19,6 +19,10 @@ export const strings = {
         cvEn: 'Download CV (English, PDF)',
         cvEs: 'Download CV (Spanish, PDF)',
         openDetails: 'Open details',
+        testimonials: 'Testimonials',
+        prevQuote: 'Previous testimonial',
+        nextQuote: 'Next testimonial',
+        goToQuote: 'Go to testimonial',
     },
     es: {
         h1Intro: 'julian martinez es',
@@ -39,5 +43,9 @@ export const strings = {
         cvEn: 'Descargar CV (inglés, PDF)',
         cvEs: 'Descargar CV (español, PDF)',
         openDetails: 'Ver detalles',
+        testimonials: 'Recomendaciones',
+        prevQuote: 'Recomendación anterior',
+        nextQuote: 'Recomendación siguiente',
+        goToQuote: 'Ir a la recomendación',
     },
 }

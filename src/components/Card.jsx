@@ -2,6 +2,13 @@ import ToolIcon from "./ToolIcon"
 import { useModal } from "../hooks/useModal";
 import { useT } from "../hooks/useLocale";
 
+// Versiones livianas generadas junto a cada imagen (-640, y -960 si el original es mas ancho)
+const NO_960 = ['/img/rolling-stones.webp']
+const cardSrcSet = (img) => {
+    const variant = (w) => `${img.replace(/\.webp$/, `-${w}.webp`)} ${w}w`
+    return [variant(640), !NO_960.includes(img) && variant(960), `${img} 1200w`].filter(Boolean).join(', ')
+}
+
 const Card = ({title, img, description, tools, videolink, link, repolink, subtitle, fullDescription}) => {
     
     const { dispatch } = useModal();
@@ -29,6 +36,8 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                         <button type="button" className="img-btn" onClick={handleClick} aria-label={`${t.openDetails}: ${title}`}>
                             <img
                                 src={img}
+                                srcSet={cardSrcSet(img)}
+                                sizes="(min-width: 1024px) 330px, (min-width: 768px) calc(50vw - 80px), calc(100vw - 80px)"
                                 loading="lazy"
                                 className="w-full aspect-[8/5] object-cover border-slate-500 shadow-lg border-2 rounded-xl transition duration-300 ease-in-out transform hover:scale-105"
                                 alt={`${title} ${subtitle ?? ''} - ${description}`.replace(/\s+\/\s*$/, '')}

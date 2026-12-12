@@ -1,6 +1,7 @@
 {
   "routes": [
     { "src": "/es/?", "dest": "/es/index.html" },
-    { "src": "/[^.]+", "dest": "/", "status": 200 }
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
   ]
 }

@@ -319,11 +319,12 @@ button.modal-close {
 }
 
 /* WORK AREA FIRST COL DESCRIPTION */
-.first-div-style {
-  height: 180px;
+.wa-dots {
+  height: 40px;
+  margin-top: 0.5rem;
   background-image: url('/svg/dots.svg');
   background-size: 40px 40px;
-  background-position: bottom;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
@@ -348,6 +349,40 @@ button.modal-close {
 
 .modal a {
   outline: none;
+}
+
+/* <dialog> nativo: centrado, fondo oscuro y la misma animacion de entrada que antes */
+.modal-dialog {
+  width: calc(100% - 2rem);
+  max-width: 42rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: none;
+  background: transparent;
+  /* deja lugar a la sombra del panel cuando hay scroll interno */
+  padding: 0 0.4em 0.4em 0;
+  overflow-y: auto;
+}
+html:has(.modal-dialog[open]) {
+  overflow: hidden;
+}
+.modal-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.modal-dialog[open] {
+  animation: modalIn 0.3s ease-out;
+}
+.modal-dialog[open]::backdrop {
+  animation: backdropIn 0.3s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-dialog[open], .modal-dialog[open]::backdrop { animation: none; }
 }
 
 
@@ -523,11 +558,6 @@ button.modal-close {
 }
 
 /* LIGHT THEME: ajustes fuera de las tarjetas */
-:root[data-theme="light"] .slick-prev:before,
-:root[data-theme="light"] .slick-next:before {
-  color: #3d3d3d;
-}
-
 :root[data-theme="light"] .spikes::after {
   /* round: ajusta el ancho de los dientes para que el serrucho termine en punta en ambos bordes */
   /* Los dientes se repiten corridos 1px para tapar las lineas finas entre teselas que deja round */
@@ -597,51 +627,111 @@ button.modal-close {
   box-shadow: 0.3em 0.3em rgb(194, 255, 209);
 }
 
-/* ES: los textos son mas largos, la primera columna crece para no pisar los puntos */
-:lang(es) .first-div-style {
-  height: auto;
-  min-height: 180px;
-  padding-bottom: 48px;
+/* CARRUSEL DE RESEÑAS: scroll-snap nativo, sin libreria */
+.quotes-carousel {
+  position: relative;
+}
+.quotes-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  position: relative;
+  outline: none;
+}
+.quotes-track::-webkit-scrollbar {
+  display: none;
+}
+.quotes-track:focus-visible {
+  outline: 2px solid #3d3d3d;
+  outline-offset: 4px;
+  border-radius: 1em;
+}
+.quotes-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  transition: opacity 0.3s ease;
+}
+/* Movil: se asoman las reseñas vecinas, atenuadas, para invitar a deslizar */
+@media (max-width: 767px) {
+  .quotes-track {
+    padding-inline: 28px;
+    scroll-padding-inline: 28px;
+  }
+  .quotes-slide {
+    flex-basis: calc(100% - 56px);
+  }
+  .quotes-slide:not(.is-active) {
+    opacity: 0.45;
+  }
 }
 
-/* SLIDER DE RESEÑAS: puntos de paginacion propios (anulan el estilo global de button y la fuente de slick) */
-.slider-container .slick-dots {
-  position: static;
-  display: flex !important;
+.quotes-arrow {
+  position: absolute;
+  top: calc(50% + 2rem);
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #3d3d3d;
+  cursor: pointer;
 }
-.slider-container .slick-dots li {
-  width: auto;
-  height: auto;
-  margin: 0;
+.quotes-arrow:hover {
+  background: rgba(0, 0, 0, 0.08);
 }
-.slider-container .slick-dots li button {
+.quotes-arrow.prev { left: -3rem; }
+.quotes-arrow.next { right: -3rem; }
+@media (min-width: 1280px) {
+  .quotes-arrow { display: flex; }
+}
+:root:not([data-theme="light"]) .quotes-arrow {
+  color: #e8e8e8;
+}
+:root:not([data-theme="light"]) .quotes-arrow:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Puntos: el dibujo es chico pero el area tactil mide 24px */
+.quotes-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.quotes-dots button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  background: transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.quotes-dots button span {
+  display: block;
   width: 0.6rem;
   height: 0.6rem;
-  padding: 0;
   border-radius: 9999px;
   background: #3d3d3d;
   opacity: 0.3;
   transition: width 0.3s ease, opacity 0.3s ease;
 }
-.slider-container .slick-dots li button:before {
-  content: none;
-}
-.slider-container .slick-dots li.slick-active button {
+.quotes-dots button[aria-current="true"] span {
   width: 1.6rem;
   opacity: 0.85;
 }
-:root:not([data-theme="light"]) .slider-container .slick-dots li button {
+:root:not([data-theme="light"]) .quotes-dots button span {
   background: #e8e8e8;
 }
-/* Movil: las reseñas laterales se ven atenuadas */
-@media (max-width: 767px) {
-  .slider-container .slick-slide {
-    transition: opacity 0.3s ease;
-  }
-  .slider-container .slick-slide:not(.slick-center) {
-    opacity: 0.45;
-  }
+
+@media (prefers-reduced-motion: reduce) {
+  .quotes-track { scroll-behavior: auto; }
+  .quotes-slide, .quotes-dots button span { transition: none; }
 }
