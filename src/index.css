@@ -700,3 +700,7 @@ html:has(.modal-dialog[open]) {
   .quotes-track { scroll-behavior: auto; }
   .quotes-slide, .quotes-dots button span { transition: none; }
 }
+
+.privacy-link {
+  text-decoration: underline;
+}
