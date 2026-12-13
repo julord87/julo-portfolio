@@ -1,7 +1,11 @@
 import SocialMediaCard from "./SocialMediaCard"
+import { useLocale, useT } from "../hooks/useLocale"
 
 
 const Footer = () => {
+  const t = useT()
+  const locale = useLocale()
+
   return (
     <footer className="max-w-6xl mx-auto mb-0">
         <section className="spikes-footer border-gray-300 lg:p-3 max-w-6xl mx-auto"></section>
@@ -12,6 +16,7 @@ const Footer = () => {
 
             <div className="max-w-6xl mx-auto pb-10">
                 <p className="footer-text text-center text-neutral-600">Copyright {'>'} Julian Martinez {new Date().getFullYear()}</p>
+                <p className="footer-text text-center text-neutral-600 mt-2"><a className="privacy-link" href={locale === 'es' ? '/privacy#es' : '/privacy'}>{t.privacy}</a></p>
             </div>
         </div>
     </footer>
