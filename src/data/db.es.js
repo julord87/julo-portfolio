@@ -16,7 +16,7 @@ export const esOverrides = {
         3: {
             title: "/ en prod téc",
             heading: "Producción técnica de eventos",
-            description: "Julián lleva más de 15 años coordinando la producción técnica de eventos de gran escala. Trabajó 5 años en el Ministerio de Cultura de Argentina, coordinando más de 80 festivales y eventos masivos en todo el país, con públicos de hasta 100.000 personas y equipos de hasta 20 personas, entre ellos la Marcha del Orgullo de Buenos Aires, el M.I.C.A., Argentina Florece y festivales en Parques Nacionales. También trabajó en la producción técnica de shows de The Rolling Stones y Paul McCartney. Hoy es Technical Project Director en Smartworks (Málaga), donde lidera la documentación de AV y construcción del lanzamiento de producto Q4 2026 de Huawei en Estambul.",
+            description: "Julián lleva más de 15 años coordinando la producción técnica de eventos de gran escala. Trabajó 5 años en el Ministerio de Cultura de Argentina, coordinando más de 80 festivales y eventos masivos en todo el país, con públicos de hasta 100.000 personas y equipos de hasta 20 personas, entre ellos la Marcha del Orgullo de Buenos Aires, el M.I.C.A., Argentina Florece y festivales en Parques Nacionales. También trabajó en la producción técnica de shows de The Rolling Stones y Paul McCartney. Hoy es Technical Project Director en Smart Works (Málaga), donde lidera la documentación de AV y construcción del lanzamiento de producto Q4 2026 de Huawei en Estambul.",
         },
     },
     devWorksDb: {

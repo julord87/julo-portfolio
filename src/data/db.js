@@ -18,7 +18,7 @@ export const areaDb = [
         name: "technical-producer",
         title: "/ as tech prod",
         heading: "Technical event production",
-        description: "Julian has spent 15+ years coordinating technical production for large-scale events. He spent 5 years at Argentina's Ministry of Culture, coordinating 80+ festivals and mass events nationwide — audiences up to 100,000, teams of up to 20 people — including the Buenos Aires Pride March, M.I.C.A., Argentina Florece, and festivals across the National Parks. He has also worked technical production on shows for The Rolling Stones and Paul McCartney. He is now Technical Project Director at Smartworks (Málaga), leading AV and construction documentation for Huawei's Q4 2026 product launch in Istanbul.",
+        description: "Julian has spent 15+ years coordinating technical production for large-scale events. He spent 5 years at Argentina's Ministry of Culture, coordinating 80+ festivals and mass events nationwide — audiences up to 100,000, teams of up to 20 people — including the Buenos Aires Pride March, M.I.C.A., Argentina Florece, and festivals across the National Parks. He has also worked technical production on shows for The Rolling Stones and Paul McCartney. He is now Technical Project Director at Smart Works (Málaga), leading AV and construction documentation for Huawei's Q4 2026 product launch in Istanbul.",
     }
 ]
 
