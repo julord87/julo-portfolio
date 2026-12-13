@@ -701,64 +701,6 @@ html:has(.modal-dialog[open]) {
   .quotes-slide, .quotes-dots button span { transition: none; }
 }
 
-/* Spotify: placeholder hasta que el visitante carga los reproductores */
-.spotify-placeholder {
-  height: 352px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: #121212;
-  color: #fff;
-  line-height: normal;
-  text-align: center;
-}
-
-.spotify-icon {
-  width: 64px;
-  height: 64px;
-  fill: #1ed760;
-}
-
-.spotify-load {
-  padding: 0.7em 1.4em;
-  border-radius: 999px;
-  background: #1ed760;
-  color: #000;
-  font-weight: 700;
-  transition: transform 0.15s ease;
-}
-
-.spotify-load:hover {
-  transform: scale(1.04);
-}
-
-.spotify-load:focus-visible,
-.spotify-open:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.spotify-open {
-  color: #b3b3b3;
-  font-size: 0.875rem;
-  text-decoration: underline;
-}
-
-.spotify-notice {
-  margin: 1rem 0.75rem 0;
-  font-size: 0.8rem;
-  text-align: center;
-  color: #a3a3a3;
-}
-
-:root[data-theme="light"] .spotify-notice {
-  color: #5c5c5c;
-}
-
-.spotify-notice a,
 .privacy-link {
   text-decoration: underline;
 }

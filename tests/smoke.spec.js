@@ -91,15 +91,6 @@ test('el cambio de tema se guarda', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'light')
 })
 
-test('spotify no carga hasta que se pide y recuerda la eleccion', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.locator('iframe[src*="open.spotify.com"]')).toHaveCount(0)
-  await page.locator('.spotify-load').first().click()
-  await expect(page.locator('iframe[src*="open.spotify.com"]')).toHaveCount(3)
-  await page.reload()
-  await expect(page.locator('iframe[src*="open.spotify.com"]')).toHaveCount(3)
-})
-
 test('la pagina de privacidad existe y el footer la enlaza', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('footer a[href="/privacy"]')).toHaveCount(1)
