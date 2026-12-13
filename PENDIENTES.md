@@ -38,30 +38,6 @@ Refresca la vista previa que muestra LinkedIn cuando se comparte el link. Linked
 5. En tu perfil de LinkedIn, en Informacion de contacto > Sitio web, pone `https://julianmzg.com.ar`. Si tenes la seccion "Destacados", agrega el link ahi.
 6. Hace lo mismo cada vez que cambies la imagen o los textos de la vista previa.
 
-## 4. Activar Vercel Web Analytics
-
-Gratis y sin cookies: muestra visitas, paginas, paises y dispositivos. El sitio ya trae el script (PR #10).
-
-1. Entra a https://vercel.com, abri el proyecto `julo-portfolio`.
-2. Pestana **Analytics** > **Enable** (plan Hobby, gratis).
-3. Mientras no este activado, el navegador muestra un 404 de `/_vercel/insights/script.js` en la consola; no afecta a los visitantes.
-4. Con el siguiente deploy empiezan a aparecer datos en esa pestana.
-
-## 5. Curriculum vitae (EN y ES)
-
-1. Actualiza los dos CV con:
-   - Smartworks
-   - Huawei, con numeros cuando termine el evento
-   - Telefono +34 640 193 285 (los PDF actuales tienen el numero argentino viejo)
-   - El titulo "Technical Event Director" / "Director tecnico de eventos", para que coincida con el sitio
-2. Exportalos a PDF y pasamelos.
-3. Yo hago lo siguiente:
-   - Los renombro sin espacios, por ejemplo `julian-martinez-gomez-cv-en.pdf` y `julian-martinez-gomez-cv-es.pdf`.
-   - Comprimo el ES: hoy pesa 1.6 MB contra 0.5 MB del EN.
-   - Actualizo los links de descarga.
-   - Borro los PDF viejos y deployo.
-4. Despues de publicarlos, abri los dos botones de descarga en el sitio para confirmar que bajan el archivo nuevo.
-
 ## Otros pendientes del sitio
 
 - Actualizar el texto de Huawei en pasado, con numeros, despues del evento.

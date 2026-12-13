@@ -226,7 +226,14 @@ button.modal-close {
   font-weight: 900;
   font-size: 2em;
   margin-left: 0.3em;
-  
+  overflow-wrap: anywhere;
+}
+
+/* Celulares chicos y tres columnas angostas: los dominios largos (emilianomartinez.uy) no entran a 2em */
+@media (max-width: 399px), (min-width: 1024px) and (max-width: 1279px) {
+  .Subtitle-9999 {
+    font-size: 1.75em;
+  }
 }
 
 .Subtitle-9998 {
