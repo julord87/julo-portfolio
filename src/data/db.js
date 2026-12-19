@@ -253,7 +253,7 @@ export const techDesignDb = [
         // Camaras del visor (metros, Y arriba, export de Blender) y limites para no salir de la sala
         modelView: {
             presets: {
-                aerial: { position: [0, 10.5, 34], target: [0, 4, 2] },
+                aerial: { position: [12, 8, 31], target: [-1.5, 3.4, 0] },
                 foh: { position: [0, 2.4, 23], target: [0, 4.2, -2] },
                 stage: { position: [-6, 3.2, 3], target: [3, 1.5, 22] },
             },
