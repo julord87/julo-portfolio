@@ -247,9 +247,8 @@ export const techDesignDb = [
         id: 1,
         name: "istanbul-keynote-3d",
         title: "Keynote 3D",
-        subtitle: "/ istanbul, türkiye · dec 2026",
+        subtitle: "/ istanbul, türkiye · feb 2027",
         poster: '/img/istanbul-3d-aerial.webp',
-        renders: ['/img/istanbul-3d-aerial.webp', '/img/istanbul-3d-foh.webp'],
         model: '/models/istanbul-keynote.glb',
         // Camaras del visor (metros, Y arriba, export de Blender) y limites para no salir de la sala
         modelView: {

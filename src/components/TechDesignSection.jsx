@@ -94,21 +94,6 @@ const TechDesignSection = () => {
         <ul className="stage-specs" aria-label={area.heading}>
           {project.specs.map((s) => <li key={s}>{s}</li>)}
         </ul>
-
-        <p className="Subtitle-9998 pt-6 pb-2">{t.renders}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {project.renders.map((src) => (
-            <img
-              key={src}
-              src={src}
-              srcSet={`${src.replace(/\.webp$/, '-640.webp')} 640w, ${src.replace(/\.webp$/, '-960.webp')} 960w, ${src} 1200w`}
-              sizes="(min-width: 1152px) 540px, (min-width: 640px) calc(50vw - 60px), calc(100vw - 60px)"
-              loading="lazy"
-              alt={`${project.title} - render`}
-              className="w-full aspect-video object-cover rounded-xl shadow-lg border-2 border-slate-500"
-            />
-          ))}
-        </div>
       </div>
     </section>
   )

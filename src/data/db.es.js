@@ -107,7 +107,7 @@ export const esOverrides = {
     },
     techDesignDb: {
         1: {
-            subtitle: "/ estambul, turquía · dic 2026",
+            subtitle: "/ estambul, turquía · feb 2027",
             specs: [
                 "LED 21 x 7 m + 2 x 4 x 7 m",
                 "PA L-Acoustics Kudo L/R + centro",
