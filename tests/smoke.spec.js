@@ -98,3 +98,17 @@ test('la pagina de privacidad existe y el footer la enlaza', async ({ page }) =>
   expect(res.status()).toBe(200)
   await expect(page.locator('#es h1')).toHaveText('Privacidad y aviso legal')
 })
+
+test('la seccion de diseno 3D carga el visor al acercarse', async ({ page }) => {
+  const glb = []
+  page.on('request', (r) => r.url().endsWith('.glb') && glb.push(r.url()))
+  await page.goto('/')
+  const section = page.locator('section[aria-labelledby="tech-design-title"]')
+  await expect(section.locator('.stage-poster')).toHaveCount(1)
+  expect(glb).toHaveLength(0)
+  await section.locator('.stage-viewer').scrollIntoViewIfNeeded()
+  // Sin GPU (CI) WebGL puede faltar: alcanza con que el visor monte y resuelva
+  await expect(section.locator('.model-viewer-canvas[data-status="ready"], .model-viewer-canvas[data-status="error"]')).toHaveCount(1, { timeout: 30000 })
+  expect(glb.length).toBeGreaterThan(0)
+  await expect(section.getByRole('button', { name: 'Aerial' })).toHaveAttribute('aria-pressed', 'true')
+})

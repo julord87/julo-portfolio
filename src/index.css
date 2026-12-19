@@ -324,6 +324,92 @@ button.modal-close {
   outline: none;
 }
 
+/* Seccion de diseno 3D: visor interactivo con el render como poster */
+.stage-viewer {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #05050a;
+}
+@media (min-width: 768px) {
+  .stage-viewer { aspect-ratio: 16 / 9; }
+}
+.stage-poster,
+.model-viewer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-poster {
+  object-fit: cover;
+  transition: opacity 0.8s ease;
+}
+.stage-poster.is-hidden { opacity: 0; pointer-events: none; }
+.model-viewer-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.model-viewer-canvas canvas:active { cursor: grabbing; }
+.model-viewer-status,
+.model-viewer-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #e4e4e7;
+  font-size: 0.8rem;
+  pointer-events: none;
+  padding: 0 0.5rem;
+  text-shadow: 0 1px 2px #000, 0 0 8px #000;
+}
+.model-viewer-status { bottom: 0.75rem; }
+.model-viewer-hint { bottom: 0.6rem; }
+.stage-cams { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stage-cam-btn {
+  border: 2px solid #3d3d3d;
+  border-radius: 9999px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: transparent;
+  color: inherit;
+}
+.stage-cam-btn[aria-pressed="true"] {
+  background: rgb(194, 255, 209);
+  color: #1f2937;
+  box-shadow: 0.12em 0.12em #3d3d3d;
+}
+.stage-cam-btn:disabled { opacity: 0.5; cursor: wait; }
+.stage-cam-btn:focus-visible { outline: 3px solid #3d3d3d; outline-offset: 2px; }
+.stage-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgb(51, 65, 85);
+}
+.stage-specs > div { border-top: 2px solid rgb(100, 116, 139); padding-top: 0.5rem; }
+.stage-specs > div.is-wide { grid-column: span 2; }
+.stage-specs dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(100, 116, 139);
+  margin-bottom: 0.2rem;
+}
+.stage-specs dd { margin: 0; }
+@media (min-width: 768px) {
+  .stage-specs { grid-template-columns: 1fr 1fr 1.5fr 1fr 0.8fr; }
+  .stage-specs > div.is-wide { grid-column: auto; }
+}
+
 /* <dialog> nativo: centrado, fondo oscuro y la misma animacion de entrada que antes */
 .modal-dialog {
   width: calc(100% - 2rem);

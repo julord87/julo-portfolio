@@ -19,6 +19,13 @@ export const areaDb = [
         title: "/ as tech prod",
         heading: "Technical event production",
         description: "Julian has spent 15+ years coordinating technical production for large-scale events. He spent 5 years at Argentina's Ministry of Culture, coordinating 80+ festivals and mass events nationwide — audiences up to 100,000, teams of up to 20 people — including the Buenos Aires Pride March, M.I.C.A., Argentina Florece, and festivals across the National Parks. He has also worked technical production on shows for The Rolling Stones and Paul McCartney. He is now Technical Project Director at Smart Works (Málaga), leading AV and construction documentation for Huawei's Q4 2026 product launch in Istanbul.",
+    },
+    {
+        id: 4,
+        name: "technical-design",
+        title: "/ in 3D",
+        heading: "3D stage & lighting design",
+        description: "Before anything is built, Julian models the whole event in 3D: venue, staging, LED, PA and lighting rig, using real GDTF fixtures and a working DMX patch. This is the keynote stage for Istanbul, built in Blender. Drag to orbit, zoom in, or jump between camera positions.",
     }
 ]
 
@@ -233,4 +240,31 @@ export const quotesDb = [
         videolink: null,
         linkedin: "https://www.linkedin.com/in/diego-rey-mantero-backend-developer/"
     }
+]
+
+export const techDesignDb = [
+    {
+        id: 1,
+        name: "istanbul-keynote-3d",
+        title: "Keynote 3D",
+        subtitle: "/ istanbul, türkiye · feb 2027",
+        poster: '/img/istanbul-3d-aerial.webp',
+        model: '/models/istanbul-keynote.glb',
+        // Camaras del visor (metros, Y arriba, export de Blender) y limites para no salir de la sala
+        modelView: {
+            presets: {
+                aerial: { position: [12, 8, 31], target: [-1.5, 3.4, 0] },
+                foh: { position: [0, 2.4, 23], target: [0, 4.2, -2] },
+                stage: { position: [-6, 3.2, 3], target: [3, 1.5, 22] },
+            },
+            limits: { minDistance: 4, maxDistance: 36, minPolar: 0.35, maxPolar: 1.55, targetBox: [[-18, 0.5, -3], [18, 9, 32]], cameraBox: [[-28, 1, -2], [28, 11.5, 38]] },
+        },
+        specs: [
+            { label: "Video", items: ["LED 21 x 7 m", "2 x LED 4 x 7 m"] },
+            { label: "Audio", items: ["L-Acoustics Kudo", "L/R + center"] },
+            { label: "Lighting", items: ["16 Clay Paky Sharpy", "12 Robe LEDWash 600", "8 Chauvet Strike 4", "6 Martin RUSH PAR 2", "4 Robert Juliat 614 Sx"] },
+            { label: "Control", items: ["3 DMX universes", "GDTF fixtures"] },
+            { label: "Audience", items: ["1,475 seats"] },
+        ],
+    },
 ]

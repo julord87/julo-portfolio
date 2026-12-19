@@ -22,5 +22,6 @@ export const useData = () => {
         techWorksDb: localize(db.techWorksDb, 'techWorksDb', locale),
         musicWorksDb: db.musicWorksDb,
         quotesDb: localize(db.quotesDb, 'quotesDb', locale),
+        techDesignDb: localize(db.techDesignDb, 'techDesignDb', locale),
     }), [locale])
 }
