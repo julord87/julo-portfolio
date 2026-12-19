@@ -9,13 +9,13 @@ const cardSrcSet = (img) => {
     return [variant(640), !NO_960.includes(img) && variant(960), `${img} 1200w`].filter(Boolean).join(', ')
 }
 
-const Card = ({title, img, description, tools, videolink, link, repolink, subtitle, fullDescription, gallery, model, modelView}) => {
-
+const Card = ({title, img, description, tools, videolink, link, repolink, subtitle, fullDescription}) => {
+    
     const { dispatch } = useModal();
     const t = useT();
 
     const handleClick = () => {
-        dispatch({ type: 'OPEN_MODAL', payload: { title, img, description, videolink, fullDescription, subtitle, repolink, link, gallery, model, modelView } })
+        dispatch({ type: 'OPEN_MODAL', payload: { title, img, description, videolink, fullDescription, subtitle, repolink, link } })
     }
 
     return (
@@ -31,7 +31,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
             </div>
 
 
-                {img && (repolink || videolink || model) &&
+                {img && (repolink || videolink) &&
                     <div className="w-full p-5 mb-6">
                         <button type="button" className="img-btn" onClick={handleClick} aria-label={`${t.openDetails}: ${title}`}>
                             <img

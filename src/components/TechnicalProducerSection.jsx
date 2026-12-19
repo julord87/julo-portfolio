@@ -2,6 +2,7 @@ import WorkAreaTitleCard from "./WorkAreaTitleCard"
 import Card from "./Card"
 import { useData } from "../hooks/useLocale"
 import MusicProducerSection from "./MusicProducerSection"
+import TechDesignSection from "./TechDesignSection"
 
 
 const TechnicalProducerSection = () => {
@@ -27,12 +28,11 @@ const TechnicalProducerSection = () => {
                     videolink={work.videolink}
                     subtitle={work.subtitle}
                     fullDescription={work.fullDescription}
-                    gallery={work.gallery}
-                    model={work.model}
-                    modelView={work.modelView}
                     />
             ))}
         </div>
+
+        <TechDesignSection />
 
         <MusicProducerSection />
     </div>

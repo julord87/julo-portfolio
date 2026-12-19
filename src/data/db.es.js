@@ -18,6 +18,11 @@ export const esOverrides = {
             heading: "Producción técnica de eventos",
             description: "Julián lleva más de 15 años coordinando la producción técnica de eventos de gran escala. Trabajó 5 años en el Ministerio de Cultura de Argentina, coordinando más de 80 festivales y eventos masivos en todo el país, con públicos de hasta 100.000 personas y equipos de hasta 20 personas, entre ellos la Marcha del Orgullo de Buenos Aires, el M.I.C.A., Argentina Florece y festivales en Parques Nacionales. También trabajó en la producción técnica de shows de The Rolling Stones y Paul McCartney. Hoy es Technical Project Director en Smart Works (Málaga), donde lidera la documentación de AV y construcción del lanzamiento de producto Q4 2026 de Huawei en Estambul.",
         },
+        4: {
+            title: "/ en 3D",
+            heading: "Diseño 3D de escenario e iluminación",
+            description: "Antes de que se construya nada, Julián modela el evento completo en 3D: sala, escenario, LED, PA y rig de luces, con equipos GDTF reales y un patch DMX funcional. Este es el escenario del keynote de Estambul, hecho en Blender. Arrastra para girar, acerca la vista o salta entre las posiciones de cámara.",
+        },
     },
     devWorksDb: {
         1: {
@@ -51,11 +56,6 @@ export const esOverrides = {
             subtitle: "/ estambul, turquía · dic 2026",
             description: "dirección técnica de AV y construcción /",
             fullDescription: "Technical Project Director del lanzamiento de producto Q4 2026 de Huawei en Estambul, a cargo de la documentación de AV y construcción del evento.",
-        },
-        104: {
-            subtitle: "/ estambul, turquía · dic 2026",
-            description: "diseño 3D de escenario e iluminación /",
-            fullDescription: "Diseño 3D de escenario e iluminación para un keynote de producto en Estambul, modelado en Blender: pantalla LED central de 21 x 7 m con dos laterales de 4 x 7 m, PA L-Acoustics Kudo y un rig de luces armado con equipos GDTF reales (Clay Paky Sharpy, Robe LEDWash 600, Chauvet Strike 4, Martin RUSH PAR 2 y recortes Robert Juliat), patcheado en 3 universos DMX. Platea para 1.475 personas.",
         },
         102: {
             description: "producción técnica /",
@@ -103,6 +103,21 @@ export const esOverrides = {
         3: {
             name: "Diego Rey: Ing. de Software - Cencosud",
             quote: "Julián demostró ser un profesional excepcionalmente creativo y colaborativo. Es fácil trabajar con él por su forma de comunicarse y por sus ganas de entender y complementar las habilidades del equipo. Cualquier organización se beneficiaría de tenerlo en su equipo, no solo por su capacidad técnica sino también por su influencia positiva en la dinámica de trabajo.",
+        },
+    },
+    techDesignDb: {
+        1: {
+            subtitle: "/ estambul, turquía · dic 2026",
+            specs: [
+                "LED 21 x 7 m + 2 x 4 x 7 m",
+                "PA L-Acoustics Kudo L/R + centro",
+                "16 Clay Paky Sharpy",
+                "12 Robe LEDWash 600",
+                "8 Chauvet Strike 4 · 6 Martin RUSH PAR 2",
+                "4 Robert Juliat 614 Sx",
+                "3 universos DMX",
+                "1.475 butacas",
+            ],
         },
     },
 }

@@ -3,90 +3,164 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { useT } from '../hooks/useLocale'
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 
-// Visor 3D liviano: se carga recien al pedir "Ver en 3D" (chunk aparte). Todo local, sin CDN.
-// view: { position, target, limits } en metros, eje Y arriba (export de Blender)
-export default function ModelViewer({ src, view }) {
+const BG = 0x05050a
+
+// Haz en humo: mas denso en el eje y transparente en los bordes (fresnel), aditivo
+const beamMaterial = (color) => new THREE.ShaderMaterial({
+  uniforms: { color: { value: color }, opacity: { value: 0.065 } },
+  vertexShader: `
+    varying vec3 vNormal;
+    varying vec3 vView;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vNormal = normalize(normalMatrix * normal);
+      vView = -mv.xyz;
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform vec3 color;
+    uniform float opacity;
+    varying vec3 vNormal;
+    varying vec3 vView;
+    void main() {
+      float f = abs(dot(normalize(vNormal), normalize(vView)));
+      gl_FragColor = vec4(color, opacity * pow(f, 3.0));
+    }`,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide,
+})
+const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+
+// Visor 3D del escenario (chunk aparte, todo servido desde el sitio, sin CDN).
+// view: { presets: { nombre: { position, target } }, limits } en metros, eje Y arriba (export de Blender)
+export default function ModelViewer({ src, view, preset, onStatus, onInteract }) {
   const mountRef = useRef(null)
-  const t = useT()
+  const apiRef = useRef(null)
   const [status, setStatus] = useState('loading')
-  const [touched, setTouched] = useState(false)
+
+  useEffect(() => {
+    onStatus?.(status)
+  }, [status, onStatus])
 
   useEffect(() => {
     const mount = mountRef.current
     let renderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true })
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
     } catch {
       setStatus('error')
       return
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     renderer.toneMapping = THREE.AgXToneMapping
-    renderer.toneMappingExposure = 1.0
+    renderer.toneMappingExposure = 1.05
     mount.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    scene.background = new THREE.Color(0x05050a)
+    scene.background = new THREE.Color(BG)
+    // Niebla oscura: da profundidad y algo de "haze" a la sala
+    scene.fog = new THREE.FogExp2(BG, 0.011)
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = envTexture
-    scene.environmentIntensity = 0.08
-    scene.add(new THREE.HemisphereLight(0x8a8cff, 0x1a1020, 0.25))
-    // Luz frontal desde FOH sobre el escenario
-    const front = new THREE.DirectionalLight(0xfff1e0, 1.1)
-    front.position.set(0, 12, 25)
-    scene.add(front)
+    scene.environmentIntensity = 0.05
+    scene.add(new THREE.HemisphereLight(0x6f6cff, 0x140a18, 0.18))
 
+    // Las pantallas LED iluminan el escenario y las primeras filas, como en los renders
+    // (luces puntuales: RectAreaLight suma ~250 kB de tablas al bundle)
+    ;[[-7, 0x7f7cff], [0, 0xc07cff], [7, 0xff7cc0]].forEach(([x, color]) => {
+      const p = new THREE.PointLight(color, 22, 24, 1.4)
+      p.position.set(x, 6.5, -2.4)
+      scene.add(p)
+    })
+    // Calido desde FOH sobre el centro del escenario (el key de los recortes)
+    const key = new THREE.SpotLight(0xffd9b0, 260, 40, 0.22, 0.6, 1.6)
+    key.position.set(0, 11, 16)
+    key.target.position.set(0, 0.9, 2.5)
+    scene.add(key, key.target)
+
+    const { presets, limits } = view
+    const start = presets[preset] ?? Object.values(presets)[0]
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200)
-    camera.position.set(...view.position)
+    camera.position.set(...start.position)
     const controls = new OrbitControls(camera, renderer.domElement)
-    controls.target.set(...view.target)
+    controls.target.set(...start.target)
     controls.enableDamping = true
-    controls.minDistance = view.limits.minDistance
-    controls.maxDistance = view.limits.maxDistance
-    controls.minPolarAngle = view.limits.minPolar
-    controls.maxPolarAngle = view.limits.maxPolar
-    controls.minAzimuthAngle = -view.limits.azimuth
-    controls.maxAzimuthAngle = view.limits.azimuth
-    const box = view.limits.targetBox
-    const clampTarget = () => {
-      controls.target.x = THREE.MathUtils.clamp(controls.target.x, box[0][0], box[1][0])
-      controls.target.y = THREE.MathUtils.clamp(controls.target.y, box[0][1], box[1][1])
-      controls.target.z = THREE.MathUtils.clamp(controls.target.z, box[0][2], box[1][2])
+    controls.minDistance = limits.minDistance
+    controls.maxDistance = limits.maxDistance
+    controls.minPolarAngle = limits.minPolar
+    controls.maxPolarAngle = limits.maxPolar
+    const tb = limits.targetBox
+    const cb = limits.cameraBox
+    const clampTo = (v, b) => {
+      v.x = THREE.MathUtils.clamp(v.x, b[0][0], b[1][0])
+      v.y = THREE.MathUtils.clamp(v.y, b[0][1], b[1][1])
+      v.z = THREE.MathUtils.clamp(v.z, b[0][2], b[1][2])
     }
-    controls.addEventListener('change', clampTarget)
-    // La ayuda se oculta al primer gesto
-    controls.addEventListener('start', () => setTouched(true))
-    // La camara no sale de la sala (paredes y techo taparian todo)
-    const room = view.limits.cameraBox
-    const clampCamera = () => {
-      camera.position.x = THREE.MathUtils.clamp(camera.position.x, room[0][0], room[1][0])
-      camera.position.y = THREE.MathUtils.clamp(camera.position.y, room[0][1], room[1][1])
-      camera.position.z = THREE.MathUtils.clamp(camera.position.z, room[0][2], room[1][2])
-    }
+    // Un gesto cancela cualquier viaje de camara en curso
+    let tween = null
+    controls.addEventListener('start', () => {
+      tween = null
+      onInteract?.()
+    })
     controls.update()
+
+    const composer = new EffectComposer(renderer)
+    composer.addPass(new RenderPass(scene, camera))
+    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.35, 0.9)
+    composer.addPass(bloom)
+    composer.addPass(new OutputPass())
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = mount
       if (!w || !h) return
       renderer.setSize(w, h, false)
+      composer.setSize(w, h)
       camera.aspect = w / h
+      // En pantallas angostas abre el angulo para que entre el escenario completo
+      camera.fov = camera.aspect < 1.5 ? 54 : 42
       camera.updateProjectionMatrix()
     }
-    const observer = new ResizeObserver(resize)
-    observer.observe(mount)
+    const resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(mount)
     resize()
+
+    // Fuera de pantalla no se dibuja (bateria y CPU)
+    let visible = true
+    const visObserver = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
+    visObserver.observe(mount)
 
     let disposed = false
     new GLTFLoader().load(
       src,
       (gltf) => {
         if (disposed) return
-        // Haces de los Sharpy: sin escribir profundidad para que no se tapen entre si
         gltf.scene.traverse((obj) => {
-          if (obj.material?.name?.startsWith('WEB_Haz')) obj.material.depthWrite = false
+          const m = obj.material
+          if (!m) return
+          if (m.name?.startsWith('WEB_Haz')) {
+            obj.material = beamMaterial(m.color.clone())
+            m.dispose()
+            return
+          }
+          // Intensidades pensadas para Cycles: en tiempo real lavan el color y el bloom vela la imagen
+          if (m.name === 'Monitor_Pantalla') m.emissiveIntensity *= 0.35
+          if (m.name === 'LED' || m.name === 'LED_Central_KV') {
+            m.emissiveIntensity = 1.3
+            // Sin brillos especulares de las luces sobre la pantalla
+            m.roughness = 1
+            m.metalness = 0
+          }
+          if (m.name === 'LED_Tubo') m.emissiveIntensity = 2.5
+          // Lo emisivo (LED, lentes, tubos) no se apaga con la niebla
+          if (m.emissive && m.emissiveIntensity > 0 && m.emissive.getHex() !== 0) m.fog = false
         })
         scene.add(gltf.scene)
         setStatus('ready')
@@ -95,16 +169,44 @@ export default function ModelViewer({ src, view }) {
       () => !disposed && setStatus('error'),
     )
 
+    const clock = new THREE.Clock()
     renderer.setAnimationLoop(() => {
+      const dt = clock.getDelta()
+      if (!visible) return
+      if (tween) {
+        tween.t = Math.min(1, tween.t + dt / tween.duration)
+        const k = ease(tween.t)
+        camera.position.lerpVectors(tween.fromPos, tween.toPos, k)
+        controls.target.lerpVectors(tween.fromTarget, tween.toTarget, k)
+        if (tween.t >= 1) tween = null
+      }
       controls.update()
-      clampCamera()
-      renderer.render(scene, camera)
+      clampTo(controls.target, tb)
+      clampTo(camera.position, cb)
+      composer.render()
     })
+
+    apiRef.current = {
+      goTo(name) {
+        const p = presets[name]
+        if (!p) return
+        tween = {
+          t: 0,
+          duration: 1.4,
+          fromPos: camera.position.clone(),
+          toPos: new THREE.Vector3(...p.position),
+          fromTarget: controls.target.clone(),
+          toTarget: new THREE.Vector3(...p.target),
+        }
+      },
+    }
 
     return () => {
       disposed = true
+      apiRef.current = null
       renderer.setAnimationLoop(null)
-      observer.disconnect()
+      resizeObserver.disconnect()
+      visObserver.disconnect()
       controls.dispose()
       scene.traverse((obj) => {
         obj.geometry?.dispose()
@@ -115,22 +217,19 @@ export default function ModelViewer({ src, view }) {
           m.dispose()
         })
       })
+      composer.dispose()
       envTexture.dispose()
       pmrem.dispose()
       renderer.dispose()
       renderer.domElement.remove()
     }
+    // preset solo define la camara inicial; los cambios posteriores viajan con goTo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, view])
 
-  return (
-    <div className="model-viewer rounded-xl shadow-lg">
-      <div ref={mountRef} className="model-viewer-canvas" data-status={status} />
-      {status !== 'ready' && (
-        <p className="model-viewer-status" role="status">
-          {status === 'error' ? t.no3d : t.loading3d}
-        </p>
-      )}
-      {status === 'ready' && !touched && <p className="model-viewer-hint">{t.hint3d}</p>}
-    </div>
-  )
+  useEffect(() => {
+    apiRef.current?.goTo(preset)
+  }, [preset])
+
+  return <div ref={mountRef} className="model-viewer-canvas" data-status={status} />
 }

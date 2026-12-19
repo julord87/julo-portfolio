@@ -19,6 +19,13 @@ export const areaDb = [
         title: "/ as tech prod",
         heading: "Technical event production",
         description: "Julian has spent 15+ years coordinating technical production for large-scale events. He spent 5 years at Argentina's Ministry of Culture, coordinating 80+ festivals and mass events nationwide — audiences up to 100,000, teams of up to 20 people — including the Buenos Aires Pride March, M.I.C.A., Argentina Florece, and festivals across the National Parks. He has also worked technical production on shows for The Rolling Stones and Paul McCartney. He is now Technical Project Director at Smart Works (Málaga), leading AV and construction documentation for Huawei's Q4 2026 product launch in Istanbul.",
+    },
+    {
+        id: 4,
+        name: "technical-design",
+        title: "/ in 3D",
+        heading: "3D stage & lighting design",
+        description: "Before anything is built, Julian models the whole event in 3D: venue, staging, LED, PA and lighting rig, using real GDTF fixtures and a working DMX patch. This is the keynote stage for Istanbul, built in Blender. Drag to orbit, zoom in, or jump between camera positions.",
     }
 ]
 
@@ -117,24 +124,6 @@ export const techWorksDb = [
         fullDescription: "Technical Project Director for Huawei's Q4 2026 product launch in Istanbul, leading AV and construction documentation for the event.",
         tools: [],
         videolink: "https://www.youtube.com/watch?v=hj5V1Q2g-vg"
-    },
-    {
-        id: 104,
-        name: "istanbul-keynote-3d",
-        title: "Keynote 3D",
-        subtitle: "/ istanbul, türkiye · dec 2026",
-        img: '/img/istanbul-3d-aerial.webp',
-        gallery: ['/img/istanbul-3d-foh.webp'],
-        model: '/models/istanbul-keynote.glb',
-        // Camara inicial y limites del visor (metros, Y arriba): vista aerea desde el fondo de la sala
-        modelView: {
-            position: [0, 10.5, 34],
-            target: [0, 4, 2],
-            limits: { minDistance: 6, maxDistance: 36, minPolar: 0.35, maxPolar: 1.5, azimuth: 1.25, targetBox: [[-18, 0.5, -3], [18, 9, 30]], cameraBox: [[-28, 1, -2], [28, 11.5, 38]] },
-        },
-        description: "3D stage & lighting design /",
-        fullDescription: "3D stage and lighting design for a product keynote in Istanbul, modeled in Blender: a 21 x 7 m central LED wall with two 4 x 7 m side screens, L-Acoustics Kudo PA, and a lighting rig built from real GDTF fixtures (Clay Paky Sharpy, Robe LEDWash 600, Chauvet Strike 4, Martin RUSH PAR 2 and Robert Juliat profiles) patched over 3 DMX universes. Seating for 1,475.",
-        tools: [],
     },
     {
         id: 102,
@@ -251,4 +240,35 @@ export const quotesDb = [
         videolink: null,
         linkedin: "https://www.linkedin.com/in/diego-rey-mantero-backend-developer/"
     }
+]
+
+export const techDesignDb = [
+    {
+        id: 1,
+        name: "istanbul-keynote-3d",
+        title: "Keynote 3D",
+        subtitle: "/ istanbul, türkiye · dec 2026",
+        poster: '/img/istanbul-3d-aerial.webp',
+        renders: ['/img/istanbul-3d-aerial.webp', '/img/istanbul-3d-foh.webp'],
+        model: '/models/istanbul-keynote.glb',
+        // Camaras del visor (metros, Y arriba, export de Blender) y limites para no salir de la sala
+        modelView: {
+            presets: {
+                aerial: { position: [0, 10.5, 34], target: [0, 4, 2] },
+                foh: { position: [0, 2.4, 23], target: [0, 4.2, -2] },
+                stage: { position: [-6, 3.2, 3], target: [3, 1.5, 22] },
+            },
+            limits: { minDistance: 4, maxDistance: 36, minPolar: 0.35, maxPolar: 1.55, targetBox: [[-18, 0.5, -3], [18, 9, 32]], cameraBox: [[-28, 1, -2], [28, 11.5, 38]] },
+        },
+        specs: [
+            "LED 21 x 7 m + 2 x 4 x 7 m",
+            "PA L-Acoustics Kudo L/R + center",
+            "16 Clay Paky Sharpy",
+            "12 Robe LEDWash 600",
+            "8 Chauvet Strike 4 · 6 Martin RUSH PAR 2",
+            "4 Robert Juliat 614 Sx",
+            "3 DMX universes",
+            "1,475 seats",
+        ],
+    },
 ]
