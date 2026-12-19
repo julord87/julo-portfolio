@@ -91,9 +91,14 @@ const TechDesignSection = () => {
           {ready && !touched && <p className="model-viewer-hint">{t.hint3d}</p>}
         </div>
 
-        <ul className="stage-specs" aria-label={area.heading}>
-          {project.specs.map((s) => <li key={s}>{s}</li>)}
-        </ul>
+        <dl className="stage-specs" aria-label={area.heading}>
+          {project.specs.map((g) => (
+            <div key={g.label} className={g.items.length > 3 ? 'is-wide' : undefined}>
+              <dt>{g.label}</dt>
+              {g.items.map((it) => <dd key={it}>{it}</dd>)}
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
