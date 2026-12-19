@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useModal } from '../hooks/useModal';
 import { useT } from '../hooks/useLocale';
+
+// three.js va en un chunk aparte: solo se descarga al tocar "Ver en 3D"
+const ModelViewer = lazy(() => import('./ModelViewer'));
 
 // <dialog> nativo: showModal() da foco atrapado, Esc y fondo inerte sin librerias
 export default function Modal() {
@@ -9,12 +12,15 @@ export default function Modal() {
   const t = useT();
   const dialogRef = useRef(null);
   const data = state.data;
+  const [show3d, setShow3d] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (state.modal && !dialog.open) dialog.showModal();
     if (!state.modal && dialog.open) dialog.close();
-  }, [state.modal]);
+    // Cada apertura arranca en las imagenes; al cerrar se libera el visor 3D
+    setShow3d(false);
+  }, [state.modal, data]);
 
   const close = () => dispatch({ type: 'CLOSE_MODAL' });
 
@@ -39,7 +45,25 @@ export default function Modal() {
           <h3 id="modal-title" className="text-gray-900 text-4xl font-extrabold my-5 text-center">
             {data.title} <span className='modal-subtitle-color'>{data.subtitle}</span>
           </h3>
-          <img src={data.img} alt={data.title} className='rounded-xl shadow-lg' />
+          {show3d && data.model ? (
+            <Suspense fallback={<div className="model-viewer rounded-xl shadow-lg"><p className="model-viewer-status" role="status">{t.loading3d}</p></div>}>
+              <ModelViewer src={data.model} view={data.modelView} />
+            </Suspense>
+          ) : (
+            <>
+              <img src={data.img} alt={data.title} className='rounded-xl shadow-lg' />
+              {data.gallery?.map((src) => (
+                <img key={src} src={src} alt={data.title} loading="lazy" className='rounded-xl shadow-lg mt-3' />
+              ))}
+            </>
+          )}
+          {data.model &&
+            <div className="flex justify-center mt-4">
+              <button type="button" className="view-3d-btn" onClick={() => setShow3d((v) => !v)} aria-pressed={show3d}>
+                {show3d ? t.viewImages : t.view3d}
+              </button>
+            </div>
+          }
           <p className="text-gray-500 text-xs my-3 mr-2 text-right font-light italic">
             * {data.description}
           </p>

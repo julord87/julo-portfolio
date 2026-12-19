@@ -24,6 +24,11 @@ export const strings = {
         prevQuote: 'Previous testimonial',
         nextQuote: 'Next testimonial',
         goToQuote: 'Go to testimonial',
+        view3d: 'View in 3D',
+        viewImages: 'Back to images',
+        loading3d: 'Loading 3D model...',
+        hint3d: 'Drag to rotate · pinch or scroll to zoom',
+        no3d: 'Your browser cannot display the 3D model.',
     },
     es: {
         h1Intro: 'julian martinez es',
@@ -49,5 +54,10 @@ export const strings = {
         prevQuote: 'Recomendación anterior',
         nextQuote: 'Recomendación siguiente',
         goToQuote: 'Ir a la recomendación',
+        view3d: 'Ver en 3D',
+        viewImages: 'Volver a las imágenes',
+        loading3d: 'Cargando modelo 3D...',
+        hint3d: 'Arrastra para girar · pellizca o usa la rueda para acercar',
+        no3d: 'Tu navegador no puede mostrar el modelo 3D.',
     },
 }

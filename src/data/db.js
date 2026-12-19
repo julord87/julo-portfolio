@@ -119,6 +119,24 @@ export const techWorksDb = [
         videolink: "https://www.youtube.com/watch?v=hj5V1Q2g-vg"
     },
     {
+        id: 104,
+        name: "istanbul-keynote-3d",
+        title: "Keynote 3D",
+        subtitle: "/ istanbul, türkiye · dec 2026",
+        img: '/img/istanbul-3d-aerial.webp',
+        gallery: ['/img/istanbul-3d-foh.webp'],
+        model: '/models/istanbul-keynote.glb',
+        // Camara inicial y limites del visor (metros, Y arriba): vista aerea desde el fondo de la sala
+        modelView: {
+            position: [0, 10.5, 34],
+            target: [0, 4, 2],
+            limits: { minDistance: 6, maxDistance: 36, minPolar: 0.35, maxPolar: 1.5, azimuth: 1.25, targetBox: [[-18, 0.5, -3], [18, 9, 30]], cameraBox: [[-28, 1, -2], [28, 11.5, 38]] },
+        },
+        description: "3D stage & lighting design /",
+        fullDescription: "3D stage and lighting design for a product keynote in Istanbul, modeled in Blender: a 21 x 7 m central LED wall with two 4 x 7 m side screens, L-Acoustics Kudo PA, and a lighting rig built from real GDTF fixtures (Clay Paky Sharpy, Robe LEDWash 600, Chauvet Strike 4, Martin RUSH PAR 2 and Robert Juliat profiles) patched over 3 DMX universes. Seating for 1,475.",
+        tools: [],
+    },
+    {
         id: 102,
         name: "rolling-stones",
         title: "The Rolling Stones",

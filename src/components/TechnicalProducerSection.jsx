@@ -27,6 +27,9 @@ const TechnicalProducerSection = () => {
                     videolink={work.videolink}
                     subtitle={work.subtitle}
                     fullDescription={work.fullDescription}
+                    gallery={work.gallery}
+                    model={work.model}
+                    modelView={work.modelView}
                     />
             ))}
         </div>

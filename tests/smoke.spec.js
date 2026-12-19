@@ -98,3 +98,18 @@ test('la pagina de privacidad existe y el footer la enlaza', async ({ page }) =>
   expect(res.status()).toBe(200)
   await expect(page.locator('#es h1')).toHaveText('Privacidad y aviso legal')
 })
+
+test('el visor 3D se carga recien al pedirlo', async ({ page }) => {
+  const glb = []
+  page.on('request', (r) => r.url().endsWith('.glb') && glb.push(r.url()))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open details: Keynote 3D' }).click()
+  const dialog = page.locator('dialog[open]')
+  await expect(dialog.locator('img')).toHaveCount(2)
+  expect(glb).toHaveLength(0)
+  await dialog.getByRole('button', { name: 'View in 3D' }).click()
+  // Sin GPU (CI) WebGL puede faltar: alcanza con que el visor monte y resuelva
+  await expect(dialog.locator('.model-viewer-canvas[data-status="ready"], .model-viewer-canvas[data-status="error"]')).toHaveCount(1, { timeout: 30000 })
+  await dialog.getByRole('button', { name: 'Back to images' }).click()
+  await expect(dialog.locator('.model-viewer')).toHaveCount(0)
+})

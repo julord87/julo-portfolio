@@ -52,6 +52,11 @@ export const esOverrides = {
             description: "dirección técnica de AV y construcción /",
             fullDescription: "Technical Project Director del lanzamiento de producto Q4 2026 de Huawei en Estambul, a cargo de la documentación de AV y construcción del evento.",
         },
+        104: {
+            subtitle: "/ estambul, turquía · dic 2026",
+            description: "diseño 3D de escenario e iluminación /",
+            fullDescription: "Diseño 3D de escenario e iluminación para un keynote de producto en Estambul, modelado en Blender: pantalla LED central de 21 x 7 m con dos laterales de 4 x 7 m, PA L-Acoustics Kudo y un rig de luces armado con equipos GDTF reales (Clay Paky Sharpy, Robe LEDWash 600, Chauvet Strike 4, Martin RUSH PAR 2 y recortes Robert Juliat), patcheado en 3 universos DMX. Platea para 1.475 personas.",
+        },
         102: {
             description: "producción técnica /",
             fullDescription: "Producción técnica de los tres shows de The Rolling Stones en el Estadio Único de La Plata (7, 10 y 13 de febrero de 2016), parte del América Latina Olé Tour.",
