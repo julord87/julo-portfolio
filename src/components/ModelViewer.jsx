@@ -10,13 +10,45 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 
 const BG = 0x05050a
 
-// Haz en humo: mas denso en el eje y transparente en los bordes (fresnel), aditivo
+// El cono viene exportado al reves (ancho en el aparato, fino en el publico).
+// Origen local = aparato (y = 0), extremo lejano en y < 0: se reasignan los radios.
+const BEAM_NEAR_RADIUS = 0.07
+const flipBeam = (geometry) => {
+  const pos = geometry.attributes.position
+  let minY = 0
+  let maxR = 0
+  for (let i = 0; i < pos.count; i++) {
+    minY = Math.min(minY, pos.getY(i))
+    maxR = Math.max(maxR, Math.hypot(pos.getX(i), pos.getZ(i)))
+  }
+  if (minY === 0 || maxR <= BEAM_NEAR_RADIUS) return
+  const farRadius = maxR * 0.6
+  const along = new Float32Array(pos.count)
+  for (let i = 0; i < pos.count; i++) {
+    const t = pos.getY(i) / minY
+    along[i] = t
+    const r = Math.hypot(pos.getX(i), pos.getZ(i))
+    if (!r) continue
+    const k = (BEAM_NEAR_RADIUS + (farRadius - BEAM_NEAR_RADIUS) * t) / r
+    pos.setXYZ(i, pos.getX(i) * k, pos.getY(i), pos.getZ(i) * k)
+  }
+  pos.needsUpdate = true
+  geometry.setAttribute('beamT', new THREE.BufferAttribute(along, 1))
+  geometry.computeVertexNormals()
+  geometry.computeBoundingSphere()
+}
+
+// Haz en humo: mas denso en el eje y transparente en los bordes (fresnel), aditivo,
+// se disipa a lo largo del recorrido (beamT: 0 en el aparato, 1 en el extremo)
 const beamMaterial = (color) => new THREE.ShaderMaterial({
-  uniforms: { color: { value: color }, opacity: { value: 0.065 } },
+  uniforms: { color: { value: color }, opacity: { value: 0.09 } },
   vertexShader: `
+    attribute float beamT;
     varying vec3 vNormal;
     varying vec3 vView;
+    varying float vT;
     void main() {
+      vT = beamT;
       vec4 mv = modelViewMatrix * vec4(position, 1.0);
       vNormal = normalize(normalMatrix * normal);
       vView = -mv.xyz;
@@ -27,9 +59,11 @@ const beamMaterial = (color) => new THREE.ShaderMaterial({
     uniform float opacity;
     varying vec3 vNormal;
     varying vec3 vView;
+    varying float vT;
     void main() {
       float f = abs(dot(normalize(vNormal), normalize(vView)));
-      gl_FragColor = vec4(color, opacity * pow(f, 3.0));
+      float fade = pow(1.0 - vT, 1.6);
+      gl_FragColor = vec4(color, opacity * pow(f, 3.0) * fade);
     }`,
   transparent: true,
   depthWrite: false,
@@ -146,6 +180,7 @@ export default function ModelViewer({ src, view, preset, onStatus, onInteract })
           const m = obj.material
           if (!m) return
           if (m.name?.startsWith('WEB_Haz')) {
+            flipBeam(obj.geometry)
             obj.material = beamMaterial(m.color.clone())
             m.dispose()
             return
