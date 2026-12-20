@@ -56,7 +56,7 @@ const TechDesignSection = () => {
                 className="stage-cam-btn"
                 aria-pressed={preset === id}
                 disabled={!ready}
-                onClick={() => setPreset(id)}
+                onClick={() => { setPreset(id); setTouched(true) }}
               >
                 {t[label]}
               </button>
@@ -88,17 +88,41 @@ const TechDesignSection = () => {
               {status === 'error' ? t.no3d : t.loading3d}
             </p>
           )}
-          {ready && !touched && <p className="model-viewer-hint">{t.hint3d}</p>}
+          {/* Aviso de interaccion: no captura el puntero, el primer gesto llega al visor y lo oculta */}
+          {ready && (
+            <div className={`stage-hint ${touched ? 'is-hidden' : ''}`} aria-hidden={touched}>
+              <div className="stage-hint-box">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 24h10M6 24l4-4M6 24l4 4M42 24H32M42 24l-4-4M42 24l-4 4" />
+                  <path d="M20 30V15a2.5 2.5 0 0 1 5 0v9m0-2a2.5 2.5 0 0 1 5 0v3m0-1a2.5 2.5 0 0 1 5 0v6c0 6-3.5 10-9 10h-1c-4 0-6-2-8-5l-4-6a2.4 2.4 0 0 1 4-2.6L20 30" />
+                </svg>
+                <p className="stage-hint-title">{t.move3d}</p>
+                <p className="stage-hint-sub">{t.hint3d}</p>
+              </div>
+            </div>
+          )}
         </div>
 
-        <dl className="stage-specs" aria-label={area.heading}>
-          {project.specs.map((g) => (
-            <div key={g.label} className={g.items.length > 3 ? 'is-wide' : undefined}>
-              <dt>{g.label}</dt>
-              {g.items.map((it) => <dd key={it}>{it}</dd>)}
-            </div>
+        <ul className="stage-stats">
+          {project.stats.map((st) => (
+            <li key={st.label}>
+              <span className="stage-stat-value">{st.value}</span>
+              <span className="stage-stat-label">{st.label}</span>
+            </li>
           ))}
-        </dl>
+        </ul>
+
+        <details className="stage-gear">
+          <summary>{t.gearList}</summary>
+          <dl className="stage-specs">
+            {project.specs.map((g) => (
+              <div key={g.label}>
+                <dt>{g.label}</dt>
+                <dd>{g.items.map((it) => <span key={it}>{it}</span>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </div>
     </section>
   )
