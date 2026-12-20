@@ -23,9 +23,9 @@ export const areaDb = [
     {
         id: 4,
         name: "technical-design",
-        title: "/ in 3D",
-        heading: "3D stage & lighting design",
-        description: "Before anything is built, Julian models the whole event in 3D: venue, staging, LED, PA and lighting rig, using real GDTF fixtures and a working DMX patch. This is the keynote stage for Istanbul, built in Blender. Drag to orbit, zoom in, or jump between camera positions.",
+        title: "/ in de sign",
+        heading: "Stage & lighting design",
+        description: "Before anything is built, Julian models the whole event in 3D: venue, staging, LED, PA and lighting rig, using real GDTF fixtures and a working DMX patch. From that model he generates the 2D lighting plot, with fixtures, patch and hang heights, ready for the crew. This is the keynote stage for Istanbul, built in Blender. Drag to orbit, zoom in, or jump between camera positions.",
     }
 ]
 

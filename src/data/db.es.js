@@ -19,9 +19,9 @@ export const esOverrides = {
             description: "Julián lleva más de 15 años coordinando la producción técnica de eventos de gran escala. Trabajó 5 años en el Ministerio de Cultura de Argentina, coordinando más de 80 festivales y eventos masivos en todo el país, con públicos de hasta 100.000 personas y equipos de hasta 20 personas, entre ellos la Marcha del Orgullo de Buenos Aires, el M.I.C.A., Argentina Florece y festivales en Parques Nacionales. También trabajó en la producción técnica de shows de The Rolling Stones y Paul McCartney. Hoy es Technical Project Director en Smart Works (Málaga), donde lidera la documentación de AV y construcción del lanzamiento de producto Q4 2026 de Huawei en Estambul.",
         },
         4: {
-            title: "/ en 3D",
-            heading: "Diseño 3D de escenario e iluminación",
-            description: "Antes de que se construya nada, Julián modela el evento completo en 3D: sala, escenario, LED, PA y rig de luces, con equipos GDTF reales y un patch DMX funcional. Este es el escenario del keynote de Estambul, hecho en Blender. Arrastra para girar, acerca la vista o salta entre las posiciones de cámara.",
+            title: "/ en di seño",
+            heading: "Diseño de escenario e iluminación",
+            description: "Antes de que se construya nada, Julián modela el evento completo en 3D: sala, escenario, LED, PA y rig de luces, con equipos GDTF reales y un patch DMX funcional. A partir de ese modelo genera el plano de luces en 2D, con aparatos, patch y alturas de colgado, listo para el equipo técnico. Este es el escenario del keynote de Estambul, hecho en Blender. Arrastra para girar, acerca la vista o salta entre las posiciones de cámara.",
         },
     },
     devWorksDb: {
