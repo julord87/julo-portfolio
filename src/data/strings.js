@@ -29,7 +29,9 @@ export const strings = {
         camFoh: 'FOH',
         camStage: 'From stage',
         loading3d: 'Loading 3D model...',
-        hint3d: 'Drag to rotate · pinch or scroll to zoom',
+        move3d: 'Drag to explore',
+        hint3d: 'Pinch or scroll to zoom',
+        gearList: 'Full equipment list',
         no3d: 'Your browser cannot display the 3D model.',
     },
     es: {
@@ -61,7 +63,9 @@ export const strings = {
         camFoh: 'FOH',
         camStage: 'Desde el escenario',
         loading3d: 'Cargando modelo 3D...',
-        hint3d: 'Arrastra para girar · pellizca o usa la rueda para acercar',
+        move3d: 'Arrastra para explorar',
+        hint3d: 'Pellizca o usa la rueda para acercar',
+        gearList: 'Ver listado completo de equipos',
         no3d: 'Tu navegador no puede mostrar el modelo 3D.',
     },
 }

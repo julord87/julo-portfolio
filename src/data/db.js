@@ -259,6 +259,12 @@ export const techDesignDb = [
             },
             limits: { minDistance: 4, maxDistance: 36, minPolar: 0.35, maxPolar: 1.55, targetBox: [[-18, 0.5, -3], [18, 9, 32]], cameraBox: [[-28, 1, -2], [28, 11.5, 38]] },
         },
+        stats: [
+            { value: "203 m²", label: "of LED wall" },
+            { value: "46", label: "lighting fixtures" },
+            { value: "3", label: "DMX universes" },
+            { value: "1,475", label: "seats" },
+        ],
         specs: [
             { label: "Video", items: ["LED 21 x 7 m", "2 x LED 4 x 7 m"] },
             { label: "Audio", items: ["L-Acoustics Kudo", "L/R + center"] },

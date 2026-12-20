@@ -108,6 +108,12 @@ export const esOverrides = {
     techDesignDb: {
         1: {
             subtitle: "/ estambul, turquía · feb 2027",
+            stats: [
+                { value: "203 m²", label: "de pantalla LED" },
+                { value: "46", label: "aparatos de iluminación" },
+                { value: "3", label: "universos DMX" },
+                { value: "1.475", label: "butacas" },
+            ],
             specs: [
                 { label: "Video", items: ["LED 21 x 7 m", "2 x LED 4 x 7 m"] },
                 { label: "Audio", items: ["L-Acoustics Kudo", "L/R + centro"] },
