@@ -397,6 +397,12 @@ button.modal-close {
   .stage-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .stage-gear { margin-top: 1rem; font-size: 0.85rem; }
+/* Plano de luces: lamina sobre fondo blanco aun en modo oscuro */
+.stage-plot-desc { margin: 0.75rem 0 1rem; font-size: 0.9rem; }
+.stage-plot { display: block; background: #fff; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.stage-plot img { display: block; width: 100%; height: auto; }
+.stage-plot-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.stage-plot-links a { text-decoration: none; }
 .stage-gear summary {
   cursor: pointer;
   font-weight: 700;

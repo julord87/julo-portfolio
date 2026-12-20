@@ -124,6 +124,28 @@ const TechDesignSection = () => {
           </dl>
         </details>
       </div>
+
+      {project.plot && (
+        <div className="card-2 mx-2 mb-5 p-4 sm:p-6 to-fade-in">
+          <h3 className="Subtitle-9999">{t.plotTitle}</h3>
+          <p className="Subtitle-9998">{project.subtitle}</p>
+          <p className="stage-plot-desc">{t.plotDesc}</p>
+          <a href={project.plot.pdf} target="_blank" rel="noopener noreferrer" className="stage-plot">
+            <img
+              src={project.plot.image}
+              alt={`${t.plotTitle} - ${project.title} ${project.subtitle}`}
+              width="2000"
+              height="1385"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div className="stage-plot-links">
+            <a className="stage-cam-btn" href={project.plot.pdf} target="_blank" rel="noopener noreferrer">{t.plotPdf}</a>
+            <a className="stage-cam-btn" href={project.plot.dxf} download>{t.plotDxf}</a>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

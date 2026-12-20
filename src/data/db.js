@@ -272,5 +272,11 @@ export const techDesignDb = [
             { label: "Control", items: ["3 DMX universes", "GDTF fixtures"] },
             { label: "Audience", items: ["1,475 seats"] },
         ],
+        // Plano de luces generado por codigo (ezdxf) desde el GLB y el patch DMX
+        plot: {
+            image: '/img/istanbul-lighting-plot.webp',
+            pdf: '/plans/istanbul-lighting-plot.pdf',
+            dxf: '/plans/istanbul-lighting-plot.dxf',
+        },
     },
 ]
