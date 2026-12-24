@@ -21,6 +21,7 @@ const TechDesignSection = () => {
   const [status, setStatus] = useState('idle')
   const [touched, setTouched] = useState(false)
   const [preset, setPreset] = useState('aerial')
+  const [view, setView] = useState('3d')
 
   // Precarga: el visor arranca un poco antes de que la seccion entre en pantalla
   useEffect(() => {
@@ -48,20 +49,15 @@ const TechDesignSection = () => {
             <h3 id="tech-design-title" className="Subtitle-9999">{project.title}</h3>
             <p className="Subtitle-9998">{project.subtitle}</p>
           </div>
-          <div className="stage-cams" role="group" aria-label={t.cameras}>
-            {CAMERAS.map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className="stage-cam-btn"
-                aria-pressed={preset === id}
-                disabled={!ready}
-                onClick={() => { setPreset(id); setTouched(true) }}
-              >
-                {t[label]}
-              </button>
-            ))}
-          </div>
+          {project.plot && (
+            <div className="stage-views" role="group" aria-label={t.views}>
+              {[['3d', 'view3d'], ['plot', 'viewPlot']].map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
+                  {t[label]}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div ref={stageRef} className="stage-viewer rounded-xl shadow-lg">
@@ -101,7 +97,45 @@ const TechDesignSection = () => {
               </div>
             </div>
           )}
+          {/* El plano se superpone al visor: el modelo 3D sigue montado y no se recarga al volver */}
+          {project.plot && view === 'plot' && (
+            <a href={project.plot.pdf} target="_blank" rel="noopener noreferrer" className="stage-plot">
+              <img
+                src={project.plot.image}
+                alt={`${t.plotTitle} - ${project.title} ${project.subtitle}`}
+                width="2000"
+                height="1385"
+                decoding="async"
+              />
+            </a>
+          )}
         </div>
+
+        {/* Barra bajo el marco: camaras en 3D, descargas en el plano */}
+        {view === '3d' ? (
+          <div className="stage-cams stage-toolbar" role="group" aria-label={t.cameras}>
+            {CAMERAS.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className="stage-cam-btn"
+                aria-pressed={preset === id}
+                disabled={!ready}
+                onClick={() => { setPreset(id); setTouched(true) }}
+              >
+                {t[label]}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="stage-toolbar stage-plot-bar">
+            <p className="stage-plot-desc">{t.plotDesc}</p>
+            <div className="stage-plot-links">
+              <a className="stage-cam-btn" href={project.plot.pdf} target="_blank" rel="noopener noreferrer">{t.plotPdf}</a>
+              <a className="stage-cam-btn" href={project.plot.dxf} download>{t.plotDxf}</a>
+            </div>
+          </div>
+        )}
 
         <ul className="stage-stats">
           {project.stats.map((st) => (
@@ -125,27 +159,6 @@ const TechDesignSection = () => {
         </details>
       </div>
 
-      {project.plot && (
-        <div className="card-2 mx-2 mb-5 p-4 sm:p-6 to-fade-in">
-          <h3 className="Subtitle-9999">{t.plotTitle}</h3>
-          <p className="Subtitle-9998">{project.subtitle}</p>
-          <p className="stage-plot-desc">{t.plotDesc}</p>
-          <a href={project.plot.pdf} target="_blank" rel="noopener noreferrer" className="stage-plot">
-            <img
-              src={project.plot.image}
-              alt={`${t.plotTitle} - ${project.title} ${project.subtitle}`}
-              width="2000"
-              height="1385"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <div className="stage-plot-links">
-            <a className="stage-cam-btn" href={project.plot.pdf} target="_blank" rel="noopener noreferrer">{t.plotPdf}</a>
-            <a className="stage-cam-btn" href={project.plot.dxf} download>{t.plotDxf}</a>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

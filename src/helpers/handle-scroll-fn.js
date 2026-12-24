@@ -12,7 +12,7 @@ export function initScrollFadeIn() {
 
     const targets = new Map();
     elements.forEach((el) => {
-        const target = el.closest('.quotes-carousel') ?? el;
+        const target = el.closest('.quotes-carousel, .events-carousel') ?? el;
         if (!targets.has(target)) targets.set(target, []);
         targets.get(target).push(el);
     });

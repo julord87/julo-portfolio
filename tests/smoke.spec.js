@@ -79,7 +79,7 @@ test('el carrusel se desliza en movil', async ({ page, isMobile }) => {
   const track = page.locator('.quotes-track')
   await track.scrollIntoViewIfNeeded()
   await track.evaluate((el) => el.scrollBy({ left: el.children[0].clientWidth }))
-  await expect(page.locator('.quotes-dots button').nth(1)).toHaveAttribute('aria-current', 'true')
+  await expect(page.locator('.quotes-carousel .quotes-dots button').nth(1)).toHaveAttribute('aria-current', 'true')
 })
 
 test('el cambio de tema se guarda', async ({ page }) => {
@@ -111,4 +111,27 @@ test('la seccion de diseno 3D carga el visor al acercarse', async ({ page }) => 
   await expect(section.locator('.model-viewer-canvas[data-status="ready"], .model-viewer-canvas[data-status="error"]')).toHaveCount(1, { timeout: 30000 })
   expect(glb.length).toBeGreaterThan(0)
   await expect(section.getByRole('button', { name: 'Aerial' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('el carrusel de eventos avanza con la flecha', async ({ page }) => {
+  await page.goto('/')
+  const carousel = page.getByRole('region', { name: 'Event productions' })
+  await carousel.scrollIntoViewIfNeeded()
+  const dots = carousel.locator('.events-dots button')
+  await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true')
+  await carousel.getByRole('button', { name: 'Next event' }).click()
+  await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true')
+  await expect(carousel.locator('.events-slide').nth(1)).toBeInViewport()
+})
+
+test('el selector muestra el plano 2D sobre el visor', async ({ page }) => {
+  await page.goto('/es/')
+  const toggle = page.getByRole('button', { name: 'Plano 2D' })
+  await toggle.scrollIntoViewIfNeeded()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.stage-viewer .stage-plot img')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Descargar DXF (CAD)' })).toBeVisible()
+  await page.getByRole('button', { name: 'Modelo 3D' }).click()
+  await expect(page.locator('.stage-plot')).toHaveCount(0)
 })
