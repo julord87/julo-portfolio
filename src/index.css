@@ -398,10 +398,38 @@ button.modal-close {
 }
 .stage-gear { margin-top: 1rem; font-size: 0.85rem; }
 /* Plano de luces: lamina sobre fondo blanco aun en modo oscuro */
-.stage-plot-desc { margin: 0.75rem 0 1rem; font-size: 0.9rem; }
-.stage-plot { display: block; background: #fff; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-.stage-plot img { display: block; width: 100%; height: auto; }
-.stage-plot-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.stage-plot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  cursor: zoom-in;
+}
+.stage-plot img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 0.5rem; }
+.stage-toolbar { margin-top: 0.9rem; }
+.stage-plot-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.stage-plot-desc { flex: 1 1 22rem; font-size: 0.85rem; color: rgb(71, 85, 105); }
+.stage-plot-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Selector de vista: control segmentado 3D | Plano */
+.stage-views {
+  display: inline-flex;
+  border: 2px solid #3d3d3d;
+  border-radius: 9999px;
+  padding: 2px;
+  box-shadow: 0.12em 0.12em #3d3d3d;
+}
+.stage-views button {
+  border-radius: 9999px;
+  padding: 0.3rem 1rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: transparent;
+  color: inherit;
+}
+.stage-views button[aria-pressed="true"] { background: rgb(194, 255, 209); color: #1f2937; }
+.stage-views button:focus-visible { outline: 3px solid #3d3d3d; outline-offset: 2px; }
 .stage-plot-links a { text-decoration: none; }
 .stage-gear summary {
   cursor: pointer;
@@ -845,6 +873,62 @@ html:has(.modal-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .quotes-track { scroll-behavior: auto; }
   .quotes-slide, .quotes-dots button span { transition: none; }
+}
+
+/* CARRUSEL DE EVENTOS: misma mecanica que el de reseñas, varias cards a la vista */
+.events-carousel { position: relative; }
+.events-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  position: relative;
+  outline: none;
+  /* aire para la sombra de las cards, que el overflow recortaria */
+  padding: 0.25rem 0 0.5rem;
+}
+.events-track::-webkit-scrollbar { display: none; }
+.events-track:focus-visible { outline: 2px solid #3d3d3d; outline-offset: 4px; border-radius: 1em; }
+.events-slide {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+  display: flex;
+}
+.events-slide > .card-2 { flex: 1; }
+@media (min-width: 768px) {
+  .events-slide { flex-basis: 50%; }
+}
+@media (min-width: 1024px) {
+  .events-slide { flex-basis: calc(100% / 3); }
+}
+.events-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.events-dots { margin-top: 0; flex-wrap: wrap; }
+.events-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 2px solid #3d3d3d;
+  border-radius: 9999px;
+  background: transparent;
+  color: #3d3d3d;
+  cursor: pointer;
+}
+.events-arrow:hover { background: rgb(194, 255, 209); color: #1f2937; }
+.events-arrow:focus-visible { outline: 3px solid #3d3d3d; outline-offset: 2px; }
+:root:not([data-theme="light"]) .events-arrow { color: #e8e8e8; border-color: #e8e8e8; }
+:root:not([data-theme="light"]) .events-arrow:hover { color: #1f2937; }
+@media (prefers-reduced-motion: reduce) {
+  .events-track { scroll-behavior: auto; }
 }
 
 .privacy-link {
