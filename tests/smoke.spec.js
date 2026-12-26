@@ -135,3 +135,11 @@ test('el selector muestra el plano 2D sobre el visor', async ({ page }) => {
   await page.getByRole('button', { name: 'Modelo 3D' }).click()
   await expect(page.locator('.stage-plot')).toHaveCount(0)
 })
+
+test('el dossier se enlaza segun el idioma y existe', async ({ page, request }) => {
+  await page.goto('/es/')
+  const link = page.getByRole('link', { name: 'Descargar dossier (PDF)' })
+  await expect(link).toHaveAttribute('href', '/Julian_Martinez_Dossier_ES.pdf')
+  const res = await request.get('/Julian_Martinez_Dossier_ES.pdf')
+  expect(res.status()).toBe(200)
+})
