@@ -159,6 +159,53 @@ button.img-btn {
   font-size: inherit;
   cursor: pointer;
 }
+/* Cards con video: boton de play centrado y etiqueta en la esquina */
+button.img-btn.has-video { position: relative; }
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.2rem;
+  border-radius: 9999px;
+  background: rgba(17, 17, 17, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+  pointer-events: none;
+}
+button.img-btn.has-video:hover .play-btn,
+button.img-btn.has-video:focus-visible .play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  opacity: 1;
+  background: rgba(17, 17, 17, 0.75);
+}
+.video-tag {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  background: rgb(194, 255, 209);
+  color: #1f2937;
+  border: 1.5px solid #3d3d3d;
+  font-size: 0.7rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-btn { transition: none; }
+}
 
 /* MODAL CLOSE */
 button.modal-close {
@@ -323,6 +370,15 @@ button.modal-close {
 
 .modal a {
   outline: none;
+}
+.modal-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.modal a.yt-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Seccion de diseno 3D: visor interactivo con el render como poster */
