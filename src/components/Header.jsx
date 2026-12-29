@@ -1,11 +1,12 @@
-import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline'
-import { useT } from '../hooks/useLocale'
+import { ArrowDownTrayIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline'
+import { useLocale, useT } from '../hooks/useLocale'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitch from './LanguageSwitch'
 import { whatsappUrl } from '../data/contact'
 
 const Header = () => {
     const t = useT()
+    const dossier = `/Julian_Martinez_Dossier_${useLocale() === 'es' ? 'ES' : 'EN'}.pdf`
 
 
   return (
@@ -36,6 +37,11 @@ const Header = () => {
                                 <span className="button_top">{t.getInTouch}</span>
                             </a>
                         </div>
+                        {/* Dossier de 2 paginas para reenviar: lo genera scripts/dossier.mjs */}
+                        <a className="dossier-link" href={dossier} target="_blank" rel="noopener noreferrer">
+                            <ArrowDownTrayIcon className="h-4 w-4" aria-hidden="true" />
+                            {t.dossier}
+                        </a>
                     </div>
                     
                 </div>

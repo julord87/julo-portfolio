@@ -931,6 +931,20 @@ html:has(.modal-dialog[open]) {
   .events-track { scroll-behavior: auto; }
 }
 
+/* Enlace secundario al dossier dentro del recuadro de contacto */
+.dossier-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dossier-link:hover { text-decoration-thickness: 2px; }
+
 .privacy-link {
   text-decoration: underline;
 }
