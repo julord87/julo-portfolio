@@ -7,9 +7,9 @@ const WorkAreaTitleCard = ({ title, heading, description }) => {
                     <h2>{title}{heading && <span className="sr-only"> - {heading}</span>}</h2>
                 </div>
                 <div className="md:col-span-3 py-3">
-                    {/* Columnas CSS: el texto fluye entero y se reparte parejo, sin cortes forzados */}
-                    <p className="wa-card-description text-slate-600 md:columns-3 md:gap-12">{description}</p>
-                    <div className="wa-dots md:w-1/3" aria-hidden="true" />
+                    {/* Dos columnas anchas, alineadas a la izquierda: sin los huecos del justificado */}
+                    <p className="wa-card-description text-slate-600 lg:columns-2 lg:gap-12">{description}</p>
+                    <div className="wa-dots lg:w-1/2" aria-hidden="true" />
                 </div>
             </div>
         </div>

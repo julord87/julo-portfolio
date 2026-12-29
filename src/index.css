@@ -260,7 +260,8 @@ button.modal-close {
   font-weight: lighter;
   font-size: 1.0em;
   background-color: #ededed00;
-  text-align: justify;
+  text-align: left;
+  line-height: 1.6;
 }
 
 .Description-Quote-Name {
