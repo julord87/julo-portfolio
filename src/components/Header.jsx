@@ -25,6 +25,7 @@ const Header = () => {
 
                     <div className="col-span-2 px-4 lg:p-0 font-extrabold text-5xl mb-10 md:text-5xl xl:text-6xl">
                         <h1>{'> '}{t.h1Intro} <span className="text-gray-600">{t.h1Roles}</span></h1>
+                        <p className="hero-also">{t.h1Also}</p>
                     </div>
 
                     <div className="col-span-1 p-4 text-center m-10 text-gray-600 border-2 border-gray-800 rounded-lg shadow-2xl lg:mr-8 bg-green-300 max-w-96 sm:mx-auto xs:mx-6">
@@ -43,8 +44,18 @@ const Header = () => {
                             {t.dossier}
                         </a>
                     </div>
-                    
+
                 </div>
+
+                {/* Cifras clave: lo primero que mira un productor, antes de hacer scroll */}
+                <ul className="hero-stats" aria-label={t.heroStatsLabel}>
+                    {t.heroStats.map(([value, label]) => (
+                        <li key={label}>
+                            <span className="hero-stat-value">{value}</span>
+                            <span className="hero-stat-label">{label}</span>
+                        </li>
+                    ))}
+                </ul>
             </header>
         </section>
     </>
