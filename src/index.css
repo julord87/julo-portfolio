@@ -359,17 +359,27 @@ button.modal-close {
   box-shadow: 0.3em 0.3em rgb(194, 255, 209);
 }
 
-.modal-subtitle-color {
-  color: rgb(255, 158, 158);
-  text-shadow:
-  -1px -1px 0 #000,  
-   1px -1px 0 #000,
-  -1px  1px 0 #000,
-   1px  1px 0 #000;
-}
-
 .modal a {
   outline: none;
+}
+.modal-head { margin: 0.25rem 2.5rem 1.25rem 0; }
+.modal-head h3 { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: #111827; letter-spacing: -0.01em; }
+.modal-meta { margin-top: 0.35rem; font-size: 0.85rem; color: rgb(100, 116, 139); }
+.modal-role {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.15rem 0.65rem;
+  border: 1.5px solid #3d3d3d;
+  border-radius: 9999px;
+  background: rgb(194, 255, 209);
+  color: #1f2937;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.modal-lede { margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; color: #334155; }
+@media (min-width: 640px) {
+  .modal-head h3 { font-size: 2.25rem; }
 }
 .modal-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

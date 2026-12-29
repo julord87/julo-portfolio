@@ -37,9 +37,15 @@ export default function Modal() {
           <button type="button" className="icon-btn modal-close" onClick={close} aria-label={t.close} title={t.close}>
             <XMarkIcon className="h-6 w-6" />
           </button>
-          <h3 id="modal-title" className="text-gray-900 text-4xl font-extrabold my-5 text-center">
-            {data.title} <span className='modal-subtitle-color'>{data.subtitle}</span>
-          </h3>
+          {/* Cabecera: titulo, lugar y fecha como dato secundario, rol como etiqueta */}
+          <header className="modal-head">
+            <h3 id="modal-title">{data.title}</h3>
+            {data.subtitle && <p className="modal-meta">{data.subtitle.replace(/^\/\s*/, '')}</p>}
+            {/* Rol corto (eventos) como etiqueta; una oracion (proyectos web) como texto */}
+            {data.description && (
+              <p className={data.description.length <= 45 ? 'modal-role' : 'modal-lede'}>{data.description.replace(/\s*\/$/, '')}</p>
+            )}
+          </header>
           {/* El iframe solo existe con el modal abierto: al cerrar se desmonta y el video se detiene */}
           {videoId && state.modal ? (
             <div className="modal-video rounded-xl shadow-lg">
@@ -53,9 +59,6 @@ export default function Modal() {
           ) : (
             <img src={data.img} alt={data.title} className='rounded-xl shadow-lg' />
           )}
-          <p className="text-gray-500 text-xs my-3 mr-2 text-right font-light italic">
-            * {data.description}
-          </p>
           <p className="text-gray-600 text-sm my-5 text-justify font-light">
             {'>'} {data.fullDescription}
           </p>
