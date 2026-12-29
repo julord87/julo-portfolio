@@ -2,10 +2,7 @@
 export const strings = {
     en: {
         h1Intro: 'julian martinez is',
-        h1Roles: 'a technical event director_',
-        h1Also: 'also a sound designer and fullstack developer',
-        heroStats: [['15+', 'years in live events'], ['80+', 'festivals & mass events'], ['100,000', 'max. audience'], ['20', 'max. team size']],
-        heroStatsLabel: 'Career highlights',
+        h1Roles: 'a technical event director, a sound designer, and a fullstack developer_',
         projectInMind: 'project in mind?',
         getInTouch: 'Get in touch',
         whatsappText: 'Hey Julian!',
@@ -51,10 +48,7 @@ export const strings = {
     },
     es: {
         h1Intro: 'julian martinez es',
-        h1Roles: 'un director técnico de eventos_',
-        h1Also: 'también diseñador sonoro y desarrollador fullstack',
-        heroStats: [['15+', 'años en eventos en vivo'], ['80+', 'festivales y eventos masivos'], ['100.000', 'público máximo'], ['20', 'personas a cargo (máx.)']],
-        heroStatsLabel: 'Trayectoria en cifras',
+        h1Roles: 'un director técnico de eventos, un diseñador sonoro y un desarrollador fullstack_',
         projectInMind: '¿tienes un proyecto?',
         getInTouch: 'Contactar',
         whatsappText: '¡Hola Julián!',
