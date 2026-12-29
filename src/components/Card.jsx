@@ -1,3 +1,4 @@
+import { PlayIcon } from "@heroicons/react/24/solid"
 import ToolIcon from "./ToolIcon"
 import { useModal } from "../hooks/useModal";
 import { useT } from "../hooks/useLocale";
@@ -33,7 +34,7 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
 
                 {img && (repolink || videolink) &&
                     <div className="w-full p-5 mb-6">
-                        <button type="button" className="img-btn" onClick={handleClick} aria-label={`${t.openDetails}: ${title}`}>
+                        <button type="button" className={`img-btn ${videolink ? 'has-video' : ''}`} onClick={handleClick} aria-label={`${videolink ? t.watchVideo : t.openDetails}: ${title}`}>
                             <img
                                 src={img}
                                 srcSet={cardSrcSet(img)}
@@ -42,6 +43,13 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                                 className="w-full aspect-[8/5] object-cover border-slate-500 shadow-lg border-2 rounded-xl transition duration-300 ease-in-out transform hover:scale-105"
                                 alt={`${title} ${subtitle ?? ''} - ${description}`.replace(/\s+\/\s*$/, '')}
                             />
+                            {/* Con video: play al centro y etiqueta; el video se abre en el modal */}
+                            {videolink && (
+                                <>
+                                    <span className="play-btn" aria-hidden="true"><PlayIcon className="h-7 w-7" /></span>
+                                    <span className="video-tag" aria-hidden="true"><PlayIcon className="h-3 w-3" />{t.videoTag}</span>
+                                </>
+                            )}
                         </button>
                     </div>
                 }
@@ -69,13 +77,6 @@ const Card = ({title, img, description, tools, videolink, link, repolink, subtit
                         </div>
                     }
                 </div>
-                }
-                {videolink &&
-                    <div className="flex justify-center w-full mb-4">
-                        <a href={videolink} target="_blank" rel="noopener noreferrer" aria-label={`${t.watchVideo}: ${title}`} className="p-1">
-                            <img src="/svg/youtube.svg" className="h-9 w-9 hover:opacity-100 opacity-80 transition-opacity" alt="" />
-                        </a>
-                    </div>
                 }
                 
             </div>

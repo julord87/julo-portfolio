@@ -17,6 +17,7 @@ export default function Modal() {
   }, [state.modal]);
 
   const close = () => dispatch({ type: 'CLOSE_MODAL' });
+  const videoId = data?.videolink && new URL(data.videolink).searchParams.get('v');
 
   // Click en el fondo (fuera del panel) cierra
   const handleClick = (e) => {
@@ -39,7 +40,19 @@ export default function Modal() {
           <h3 id="modal-title" className="text-gray-900 text-4xl font-extrabold my-5 text-center">
             {data.title} <span className='modal-subtitle-color'>{data.subtitle}</span>
           </h3>
-          <img src={data.img} alt={data.title} className='rounded-xl shadow-lg' />
+          {/* El iframe solo existe con el modal abierto: al cerrar se desmonta y el video se detiene */}
+          {videoId && state.modal ? (
+            <div className="modal-video rounded-xl shadow-lg">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+                title={`${t.watchVideo}: ${data.title}`}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          ) : (
+            <img src={data.img} alt={data.title} className='rounded-xl shadow-lg' />
+          )}
           <p className="text-gray-500 text-xs my-3 mr-2 text-right font-light italic">
             * {data.description}
           </p>
@@ -58,8 +71,8 @@ export default function Modal() {
               </a>
             }
             {data.videolink &&
-              <a href={data.videolink} target="_blank" rel="noopener noreferrer" aria-label={`${t.watchVideo}: ${data.title}`}>
-                <img src="/svg/youtube.svg" className="h-7 w-7" alt="" />
+              <a className="yt-link" href={data.videolink} target="_blank" rel="noopener noreferrer">
+                {t.watchOnYoutube} <span aria-hidden="true">↗</span>
               </a>
             }
           </div>

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 // Los iframes de Spotify y el script de analytics no existen en local: se cortan para no ensuciar la consola
 test.beforeEach(async ({ page }) => {
-  await page.route(/open\.spotify\.com|_vercel\/insights/, (route) => route.abort())
+  await page.route(/open\.spotify\.com|youtube-nocookie\.com|_vercel\/insights/, (route) => route.abort())
 })
 
 const collectErrors = (page) => {
@@ -45,14 +45,17 @@ test('las cards aparecen al hacer scroll', async ({ page }) => {
 test('el modal de una card abre y cierra con X y con Esc', async ({ page }) => {
   await page.goto('/')
   const dialog = page.locator('dialog.modal-dialog')
-  const openButton = page.getByRole('button', { name: /Open details: Huawei/ })
+  const openButton = page.getByRole('button', { name: /Watch video: Huawei/ })
 
   await openButton.scrollIntoViewIfNeeded()
   await openButton.click()
   await expect(dialog).toHaveAttribute('open', '')
   await expect(dialog.getByRole('heading', { level: 3 })).toContainText('Huawei')
+  await expect(dialog.locator('iframe[src*="youtube-nocookie.com/embed/"]')).toHaveCount(1)
   await dialog.getByRole('button', { name: 'Close' }).click()
   await expect(dialog).not.toHaveAttribute('open', '')
+  // Al cerrar se desmonta el iframe: el video no sigue sonando
+  await expect(dialog.locator('iframe')).toHaveCount(0)
 
   await openButton.click()
   await expect(dialog).toHaveAttribute('open', '')
